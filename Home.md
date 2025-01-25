@@ -1,10 +1,10 @@
 
-## Equipo:
+# Equipo:
 | Nombre del Equipo | Numero |
 |-|-|
 | xCode | 16 |
 
-## Integrantes:
+# Integrantes:
 | Nombre | correo | Usuario |
 |-|-|-|
 | Andres Losada | af.losada@uniandes.edu.co | [AfLosada](https://github.com/AfLosada) |
@@ -12,11 +12,30 @@
 | Emerson Chaparro | e.chaparroa@uniandes.edu.co | [echaparroa-uniandes](https://github.com/echaparroa-uniandes) |
 | Esneider Restrepo | e.restrepoe@uniandes.edu.co | [EsneiderRE](https://github.com/EsneiderRE) |
 
-## Acuerdos iniciales:
-### Reglas:
-    * Reuniones: miercoles despues de clases, sabados por la mañana
-    * Comunicacion: WhatsApp
-    * Comunicar si existen problemas para solucionarlos entre todos
+# Acuerdos iniciales:
+
+## Acuerdos de Equipo
+### 1. Reuniones
+    * Las reuniones semanales se realizarán los miércoles después de las 7:00 pm (hora de Colombia).
+    * Si es necesario modificar el día o la hora, se deberá notificar con anticipación, asegurando que el cambio no afecte las entregas de los trabajos en grupo.
+    * La puntualidad en las reuniones es fundamental.
+### 2. Comunicación
+  * Mantener una comunicación asertiva y puntual.
+  * Cualquier contratiempo o dificultad deberá comunicarse oportunamente para encontrar soluciones en equipo.
+  * Los logros o la finalización de actividades deben ser notificados al equipo.
+Todas las tareas asignadas serán confirmadas por escrito a través de WhatsApp o Slack.
+### 3. Cumplimiento de Tareas
+    * Los participantes se comprometen al estricto cumplimiento de las labores y tareas asignadas.
+    * Las actividades deberán completarse puntualmente. Si surgen problemas o impedimentos, estos deberán comunicarse de inmediato.
+    * Las entregas deberán ser claras, auditables y generar valor continuo para el equipo.
+### 4. Adaptabilidad
+    * En caso de eventos no planeados o de fuerza mayor, los participantes colaborarán para redistribuir o ajustar la carga horaria y laboral según sea necesario.
+### 5. Metodología de Trabajo
+    * Respetar la metodología definida para el manejo de versiones y cualquier otra herramienta acordada por el equipo.
+    * Establecer expectativas y objetivos claros para cada reunión y actividad.
+### 6. Compromiso con la Puntualidad
+    * Cumplir con las fechas de entrega pactadas previamente.
+    * La puntualidad es esencial para garantizar el avance continuo de las actividades grupales.
 
 ### Tecnologia:
     * Backend: python
