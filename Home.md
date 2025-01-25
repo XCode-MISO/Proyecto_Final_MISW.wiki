@@ -20,9 +20,9 @@
     * Si es necesario modificar el día o la hora, se deberá notificar con anticipación, asegurando que el cambio no afecte las entregas de los trabajos en grupo.
     * La puntualidad en las reuniones es fundamental.
 ### 2. Comunicación
-  * Mantener una comunicación asertiva y puntual.
-  * Cualquier contratiempo o dificultad deberá comunicarse oportunamente para encontrar soluciones en equipo.
-  * Los logros o la finalización de actividades deben ser notificados al equipo.
+    * Mantener una comunicación asertiva y puntual.
+    * Cualquier contratiempo o dificultad deberá comunicarse oportunamente para encontrar soluciones en equipo.
+    * Los logros o la finalización de actividades deben ser notificados al equipo.
 Todas las tareas asignadas serán confirmadas por escrito a través de WhatsApp o Slack.
 ### 3. Cumplimiento de Tareas
     * Los participantes se comprometen al estricto cumplimiento de las labores y tareas asignadas.
