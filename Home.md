@@ -37,8 +37,23 @@ Todas las tareas asignadas serán confirmadas por escrito a través de WhatsApp 
     * Cumplir con las fechas de entrega pactadas previamente.
     * La puntualidad es esencial para garantizar el avance continuo de las actividades grupales.
 
-### Tecnologia:
-    * Backend: python
-    * Web: angular
-    * Móvil: kotlin con jetpackcompose
-    * Nube: GCP
+## Tecnología:
+
+### Gestor de repositorio
+    * GitHub
+
+### Gestor de tareas
+    * Jira
+
+### Desarrollo web
+    * Backend: Python
+    * Frontend: Angular
+
+### Plataforma de servicios en la nube
+    * GCP(Google Cloud Platform)
+
+### Desarrollo Móvil
+    * Kotlin con Jetpack Compose
+
+### Base de datos
+    * PostgreSQL
