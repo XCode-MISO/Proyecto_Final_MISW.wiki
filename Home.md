@@ -37,6 +37,30 @@ Todas las tareas asignadas serán confirmadas por escrito a través de WhatsApp 
     * Cumplir con las fechas de entrega pactadas previamente.
     * La puntualidad es esencial para garantizar el avance continuo de las actividades grupales.
 
+## Mecánica o Metodología de Trabajo: 
+
+### Reuniones: 
+    * Se llevará a cabo una reunión inicial de planeación los lunes a las 9:00 pm, entre martes y viernes se lleva a cabo otra reunión de seguimiento y por último llevaremos a cabo una breve reunión antes de cada entrega. Todas estas reuniones se realizarían de manera virtual. 
+
+### Forma de Gestión: 
+    * Utilización del tablero Kanban en la wiki del repositorio del proyecto. 
+
+### Usar Git Flow: 
+
+    * Master, Releases, ramas de feature y cada rama debe tener PR. 
+
+    * Se debe solicitar revisión de compañeros cuando todos aprueben se puede hacer el merge a Master.  
+
+    * La revision de los PR debe realizarla otro miembro del equipo.  
+
+### Cumplimiento de tareas:  
+
+    * Aplicación del marco de trabajo Scrum para el desarrollo de la aplicación. 
+
+    * Desglosar el proyecto en tareas específicas y asignarlas a los miembros del equipo de manera clara y precisa. 
+
+    * Definir fechas límite realistas para cada tarea y comunicarlas claramente a todos los involucrados. 
+
 ## Tecnología:
 
 ### Gestor de repositorio
