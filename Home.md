@@ -43,7 +43,7 @@ Todas las tareas asignadas serán confirmadas por escrito a través de WhatsApp 
     * Se llevará a cabo una reunión inicial de planeación los lunes a las 9:00 pm, entre martes y viernes se lleva a cabo otra reunión de seguimiento y por último llevaremos a cabo una breve reunión antes de cada entrega. Todas estas reuniones se realizarían de manera virtual. 
 
 ### Forma de Gestión: 
-    * Utilización del tablero Kanban en la wiki del repositorio del proyecto. 
+    * Utilización del tablero Kanban en el Jira central hasta que empiecen los Sprints de Desarrollo. ([link](https://miso-xcode-proyecto-final.atlassian.net/jira/software/projects/MISOXCODE/boards/1)) 
 
 ### Usar Git Flow: 
 
