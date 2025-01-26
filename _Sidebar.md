@@ -1,0 +1,24 @@
+# Proyecto Final 1
+
+<details>
+  <summary>Información General</summary>
+
+  * [Integrantes](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki#integrantes)
+  * [Acuerdos del equipo](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki#acuerdos-de-equipo)
+
+</details>
+
+<details>
+  <summary>Proyecto</summary>
+
+  * [Arquitectura](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Arquitectura)
+  * [Acta Constitución del Proyecto](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki#acta-de-constituci%C3%B3n-del-proyecto)
+
+</details>
+
+<details>
+  <summary>Flujo de trabajo</summary>
+
+  * 
+
+</details>
