@@ -81,3 +81,8 @@ Todas las tareas asignadas serán confirmadas por escrito a través de WhatsApp 
 
 ### Base de datos
     * PostgreSQL
+
+### Acta de constitución del proyecto
+[Acta de Constitucion del Proyecto.pdf](https://github.com/user-attachments/files/18551672/Acta.de.Constitucion.del.Proyecto.pdf)
+
+  
