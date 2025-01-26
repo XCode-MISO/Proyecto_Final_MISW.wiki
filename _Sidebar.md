@@ -13,6 +13,7 @@
 
   * [Arquitectura](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Arquitectura)
   * [Acta Constitución del Proyecto](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki#acta-de-constituci%C3%B3n-del-proyecto)
+  * [Tecnologia](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki#tecnolog%C3%ADa)
 
 </details>
 
