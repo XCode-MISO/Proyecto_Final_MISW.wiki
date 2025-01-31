@@ -46,3 +46,12 @@
   * [Restricciones de Tecnología](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Restricciones-de-Tecnolog%C3%ADa)
 
 </details>
+
+
+
+<details>
+  <summary>Documento de Alcance</summary>
+
+  * [Documento de Alcance](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Documento-de-Alcance)
+
+</details>
