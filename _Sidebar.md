@@ -32,3 +32,9 @@
 
 </details>
 
+<details>
+  <summary>Objetivos de Negocio</summary>
+
+  * [Restricciones de Negocio](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Restricciones-de-Negocio)
+
+</details>
