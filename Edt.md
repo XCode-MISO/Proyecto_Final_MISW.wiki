@@ -56,3 +56,6 @@
         5.2. Entrega Semanal
 
 ## Formato de Arbol
+![edt](https://github.com/user-attachments/assets/bfd20d1d-1b0e-49e7-b64a-d414f2a531fe)
+
+
