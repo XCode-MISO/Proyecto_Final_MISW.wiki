@@ -38,3 +38,11 @@
   * [Restricciones de Negocio](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Restricciones-de-Negocio)
 
 </details>
+
+
+<details>
+  <summary>Restricciones de Negocio</summary>
+
+  * [Restricciones de Tecnología](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Restricciones-de-Tecnolog%C3%ADa)
+
+</details>
