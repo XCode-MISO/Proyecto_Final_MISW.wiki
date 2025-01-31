@@ -52,6 +52,6 @@
 <details>
   <summary>Documento de Alcance</summary>
 
-  * [Documento de Alcance](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Documento-de-Alcance)
+  * [EDT del Proyecto](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Edt)
 
 </details>
