@@ -2,12 +2,12 @@
 
 ## Formato
 
-**Como** <usuario>
-**cuando **quiero registrar
-**dado **que <ambiente>
-**quiero **<resultado>
-**para **<objetivo>.
-**Esto **debe suceder en <medida de respuesta>
+**Como** <usuario>  
+**cuando **quiero registrar  
+**dado **que <ambiente>  
+**quiero **<resultado>  
+**para **<objetivo>.  
+**Esto **debe suceder en <medida de respuesta>  
 
 ## Latencia
 
