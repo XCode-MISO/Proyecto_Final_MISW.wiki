@@ -41,7 +41,7 @@
 
 
 <details>
-  <summary>Restricciones de Negocio</summary>
+  <summary>Restricciones de Tecnología</summary>
 
   * [Restricciones de Tecnología](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Restricciones-de-Tecnolog%C3%ADa)
 
