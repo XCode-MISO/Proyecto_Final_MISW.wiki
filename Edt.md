@@ -41,10 +41,9 @@
                 4.1.3.3. Vista de Información 
                 4.1.3.4. Patrones de Diseño
         4.2. Diseño de Pruebas
-            4.2.1. Estrategia de Pruebas
-                4.2.1.1. Alcance
-                4.2.1.2. Definición de tipos de Pruebas
-                4.2.1.3. Refinamiento de la Estrategia de Pruebas
+            4.2.1. Alcance
+            4.2.2. Definición de tipos de Pruebas
+            4.2.3. Refinamiento de la Estrategia de Pruebas
         4.3. Creación de Prototipos
             4.3.1. Prototipo Web
             4.3.2. Prototipo movil
