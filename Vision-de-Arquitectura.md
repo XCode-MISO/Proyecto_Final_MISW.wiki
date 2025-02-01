@@ -3,8 +3,7 @@
 
 #Documento de vision de Arquitectura
 
-[MISW4501 - Vision de arquitectura.docx](https://github.com/user-attachments/files/18629727/MISW4501.-.Vision.de.arquitectura.docx)
-
+[MISW4501.-.Vision.de.arquitectura (1).docx](https://github.com/user-attachments/files/18630467/MISW4501.-.Vision.de.arquitectura.1.docx)
 
 Diagrama de contexto: 
 ![Diagrama de contexto](https://github.com/user-attachments/assets/6ec40b11-f5ef-4431-90f5-dfed27dfb00d)
