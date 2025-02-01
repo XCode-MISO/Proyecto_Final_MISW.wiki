@@ -48,6 +48,14 @@
 </details>
 
 
+<details>
+  <summary>Requisitos de Calidad</summary>
+
+  * [Requisitos de Calidad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Requisitos-de-Calidad)
+
+</details>
+
+
 
 <details>
   <summary>Documento de Alcance</summary>
