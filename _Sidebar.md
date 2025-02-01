@@ -55,3 +55,10 @@
   * [EDT del Proyecto](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Edt)
 
 </details>
+
+<details>
+  <summary>Vision de Arquitectura</summary>
+
+  * [Vision de Arquitectura][(https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Edt](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Vision-de-Arquitectura))
+</details>
+
