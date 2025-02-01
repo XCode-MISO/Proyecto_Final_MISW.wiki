@@ -1,7 +1,7 @@
 # Vision de Arquitectura
 
 
-##Documento de vision de Arquitectura
+#Documento de vision de Arquitectura
 
 [MISW4501 - Vision de arquitectura.docx](https://github.com/user-attachments/files/18629727/MISW4501.-.Vision.de.arquitectura.docx)
 
