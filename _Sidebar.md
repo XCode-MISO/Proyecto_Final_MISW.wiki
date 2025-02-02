@@ -45,3 +45,8 @@
   * [Vision de Arquitectura](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Vision-de-Arquitectura)
 </details>
 
+<details>
+  <summary>Plan de Pruebas</summary>
+
+  * [Plan de Pruebas](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Plan-de-Pruebas)
+</details>
