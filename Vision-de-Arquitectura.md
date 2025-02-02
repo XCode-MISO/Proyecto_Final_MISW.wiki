@@ -6,7 +6,8 @@
 
 
 ## Diagrama de contexto: 
-![Diagrama de contexto](https://github.com/user-attachments/assets/6ec40b11-f5ef-4431-90f5-dfed27dfb00d)
+![Diagrama de contexto](https://github.com/user-attachments/assets/07307be6-c15d-4e9d-b146-22a51fc8b733)
+
 
 
 ## Digrama de dominio:
