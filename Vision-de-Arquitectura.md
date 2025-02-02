@@ -12,7 +12,8 @@
 
 ## Digrama de dominio:
 
-![Diagrama de dominio](https://github.com/user-attachments/assets/d740dc79-3e3d-4b30-9ed9-c5cdc161263c)
+![Diagrama de dominio](https://github.com/user-attachments/assets/d5296310-fccc-4aea-9b5f-304cc24f994b)
+
 
 
 ## Diagrama de Componente:
