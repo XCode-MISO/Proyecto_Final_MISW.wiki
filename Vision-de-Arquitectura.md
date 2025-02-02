@@ -19,7 +19,7 @@
 ![Diagrama de componente](https://github.com/user-attachments/assets/3f981766-5a0b-4482-89ff-3cb4d690280d)
 
 
-Diagrama de despliegue:
+# Diagrama de despliegue:
 
 
 ![Diagrama de despliegue (2)](https://github.com/user-attachments/assets/e856beec-6fdd-4edd-a134-3a558724670c)
