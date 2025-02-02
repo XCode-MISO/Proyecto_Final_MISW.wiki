@@ -18,7 +18,8 @@
 
 ## Diagrama de Componente:
 
-![Diagrama de componente](https://github.com/user-attachments/assets/3f981766-5a0b-4482-89ff-3cb4d690280d)
+![Diagrama de componentes](https://github.com/user-attachments/assets/1b629550-2703-4432-a316-a3b7e6c7ceac)
+
 
 
 ## Diagrama de despliegue:
