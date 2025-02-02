@@ -25,6 +25,6 @@
 ## Diagrama de despliegue:
 
 
-![Diagrama de despliegue (2)](https://github.com/user-attachments/assets/e856beec-6fdd-4edd-a134-3a558724670c)
+![Diagrama de despliegue](https://github.com/user-attachments/assets/fe653351-f76b-4657-a40a-b5de67b1bd49)
 
 
