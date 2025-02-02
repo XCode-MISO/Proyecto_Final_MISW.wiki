@@ -10,7 +10,7 @@
 
 
 
-## Digrama de dominio:
+## Diagrama de dominio:
 
 ![Diagrama de dominio](https://github.com/user-attachments/assets/d5296310-fccc-4aea-9b5f-304cc24f994b)
 
