@@ -21,5 +21,6 @@ Diagrama de Componente:
 
 Diagrama de despliegue:
 
-![Diagrama de despliegue](https://github.com/user-attachments/assets/a86fc8d9-78a6-49f0-bf45-f09daf8fd50d)
+![Diagrama de despliegue (1)](https://github.com/user-attachments/assets/dfa01138-a671-4551-9cad-d8dc8b093d6b)
+
 
