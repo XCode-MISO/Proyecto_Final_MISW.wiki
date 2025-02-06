@@ -28,7 +28,7 @@
 <details>
   <summary>Hoja de Ruta</summary>
 
-  * [Hoja de Ruta](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Objetivos-de-Negocio)
+  * [Hoja de Ruta](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Hoja-de-Ruta)
 
 </details>
 
