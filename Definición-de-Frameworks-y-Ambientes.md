@@ -14,6 +14,16 @@
 - Angular jasime unit test
 - Angular i18n
 
+## Framework Backend
+
+- Python
+- Pytest
+- Flask API
+
+## Base de datos
+
+- PostgreSQL
+
 ## Framework mobile (Android)
 
 - Jetpack Compose (Kotlin)
