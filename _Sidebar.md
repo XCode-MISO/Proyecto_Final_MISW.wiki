@@ -49,5 +49,7 @@
   <summary>Vision de Arquitectura</summary>
 
   * [Vision de Arquitectura](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Vision-de-Arquitectura)
+  * [Escenarios de Calidad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Escenarios-de-Calidad)
+
 </details>
 
