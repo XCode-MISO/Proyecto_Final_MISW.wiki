@@ -46,16 +46,20 @@
             4.2.3. Refinamiento de la Estrategia de Pruebas
         4.3. Creación de Prototipos
             4.3.1. Prototipo Web
-            4.3.2. Prototipo movil
-        4.4. Creación de Detalle de Historias de Usuario
-            4.4.1. Desarrollo de HU para aplicación web
-            4.4.2. Desarrollo de HU para aplicación móvil
-            4.4.3. Desarrollo de HU de arquitectura
-    5. Actividades académicas
-        5.1. Asistencia a la sesión sincrónica
-        5.2. Entrega Semanal
-
+            4.3.2. Prototipo móvil
+    5. Proyecto 2: Creación de Detalle de Historias de Usuario
+        5.1. Desarrollo e Implementación de H.U.
+            5.1.1. Desarrollo de H.U. para aplicación web
+            5.1.2. Desarrollo de H.U. para aplicación móvil
+            5.1.3. Desarrollo de H.U. de arquitectura
+        5.2. Sprints de desarrollo
+            5.2.1. Sprint 1
+            5.2.2. Sprint 2
+            5.2.3. Sprint 3
+    6. Actividades académicas
+        6.1. Asistencia a la sesión sincrónica
+        6.2. Entrega Semanal
 ## Formato de Arbol
-![edt](https://github.com/user-attachments/assets/bfd20d1d-1b0e-49e7-b64a-d414f2a531fe)
+![edt_correccion](https://github.com/user-attachments/assets/fd5ff6ad-d65f-46a0-8727-cb4f45d537a0)
 
 
