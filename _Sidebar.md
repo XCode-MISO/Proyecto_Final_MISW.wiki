@@ -21,6 +21,7 @@
   <summary>Flujo de trabajo</summary>
 
   * [Metodología de Trabajo](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki#mec%C3%A1nica-o-metodolog%C3%ADa-de-trabajo)
+  * [Velocidad del Equipo](https://github.com/XCode-MISO/Proyecto_Final_MISW/Velocidad-del-Equipo)
 
 </details>
 
