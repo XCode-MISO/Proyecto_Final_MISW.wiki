@@ -2,7 +2,7 @@
 
 ### Documento de escenarios de calidad:
 
-[Escenarios de calidad.pdf](https://github.com/user-attachments/files/18726252/Escenarios.de.calidad.pdf)
+[Escenarios de calidad.pdf](https://github.com/user-attachments/files/18727015/Escenarios.de.calidad.pdf)
 
 
 ### Arbol de Utilidad:
