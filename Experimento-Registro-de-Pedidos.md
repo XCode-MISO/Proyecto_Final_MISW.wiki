@@ -8,7 +8,7 @@
 
 **Tecnologías:**
 * Google Kubernetes Engine (GKE) / Cloud Run
-* Cloud Run
+* Pub / Sub
 * API Gateway
 * Postgresql
 * Python - Flask
