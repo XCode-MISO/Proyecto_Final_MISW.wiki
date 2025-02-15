@@ -56,7 +56,7 @@ A continuación, se describen los patrones de diseño aplicados en la arquitectu
 * Permite escalabilidad independiente de servicios como procesamiento de pedidos y optimización de compras (EC10, EC03). 
 * Facilita la modificación de reglas tributarias y algoritmos de optimización sin afectar el sistema (EC04, EC05). 
 
-### 2. Event-Driven Architecture (EDA) con Kafka 
+### 2. Event-Driven Architecture (EDA) con Pub-Sub
 **Patrón:**
 * Arquitectura dirigida por eventos (Event-Driven Architecture, EDA).
 
