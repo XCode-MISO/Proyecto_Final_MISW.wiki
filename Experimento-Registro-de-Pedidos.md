@@ -36,11 +36,13 @@
 ![vista_funcional](https://github.com/user-attachments/assets/01864fd3-6f0c-4924-8072-72f7366ed3e1)
 
 ### Vista de Despliegue
+![vista_despliegue](https://github.com/user-attachments/assets/5a456d30-0e00-4c70-a51e-490252fee7f2)
 
 ### Vista de Información
 ![vista_informacion](https://github.com/user-attachments/assets/e7e5aae8-a086-42bc-b381-e45cf33af971)
 
 ### Vista de Concurrencia
+![vista_concurrencia](https://github.com/user-attachments/assets/ab02c630-d800-4a6c-85eb-b81c613be963)
 
 ## Patrones de Diseño Utilizados y su Justificación
 A continuación, se describen los patrones de diseño aplicados en la arquitectura del sistema, junto con su justificación en relación con los Atributos de Calidad del Sistema (ASRs). 
