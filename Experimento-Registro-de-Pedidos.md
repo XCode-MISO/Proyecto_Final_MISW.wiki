@@ -1,12 +1,35 @@
-Descripción del Experimento
+## Descripción del Experimento
+**Propósito:**
+* Validar que los componentes dispuestos en la arquitectura propuesta nos ayude a cumplir con los requisitos de calidad necesarios para la implementación de la solución
+
+**Respuesta:**
+* Lograr el procesamiento concurrente de 100 pedidos por minuto
+* Procesar hasta 400 pedidos por minuto por periodos de una hora.
+
+**Tecnologías:**
+
+**Interpretación de Resultado:**
+
+**Esfuerzo Asociado:**
+|Tarea                                         | Horas |
+|----------------------------------------------|-------|
+| Elaboración de diagramas                     | 6     |
+| Preparación del entorno de prueba            | 6     |
+| Construcción de los componentes asociados    | 6     |
+| Ejecución del experimento                    | 6     |
+| Ejecución de Pruebas                         | 6     |
+| Interpretación de Resultados y Documentación | 6     |
+| **Total**                                    | **20**|
+
 
 ## Diagramas
 ### Vista Funcional
-![vista_funcional](https://github.com/user-attachments/assets/64655b06-d570-45a9-bae1-263509b8dad4)
+![vista_funcional](https://github.com/user-attachments/assets/01864fd3-6f0c-4924-8072-72f7366ed3e1)
 
 ### Vista de Despliegue
 
 ### Vista de Información
+![vista_informacion](https://github.com/user-attachments/assets/e7e5aae8-a086-42bc-b381-e45cf33af971)
 
 ### Vista de Concurrencia
 
