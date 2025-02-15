@@ -116,3 +116,8 @@ A continuación, se describen los patrones de diseño aplicados en la arquitectu
 | EC15 | Ubicación de camiones                | Event-Driven, API Gateway         | Ubicación en tiempo real garantizada.               |
 | EC16 | Optimización de despacho             | Microservicios, Event-Driven      | Mejora la eficiencia del despacho.                  |
 | EC17 | Bloqueo de retiros no autorizados    | API Gateway, Circuit Breaker      | Seguridad reforzada contra fraudes.                 |
+
+## Conclusión 
+El diseño basado en microservicios con patrones como Event-Driven Architecture, CQRS, API Gateway y Load Balancing permite un sistema altamente escalable, disponible y optimizado. Se logra una arquitectura flexible que satisface los requerimientos de integración, procesamiento en alta demanda y seguridad del sistema. 
+
+Este diseño garantiza el cumplimiento de los ASRs del proyecto, asegurando eficiencia, escalabilidad y disponibilidad en operaciones críticas. 
