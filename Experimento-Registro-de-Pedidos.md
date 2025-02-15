@@ -7,8 +7,12 @@
 * Procesar hasta 400 pedidos por minuto por periodos de una hora.
 
 **Tecnologías:**
-* GCP- Pub Sub
-* PostgreSQL
+* Google Kubernetes Engine (GKE) / Cloud Run
+* Cloud Run
+* API Gateway
+* Postgresql
+* Python - Flask
+* JMeter
 
 **Interpretación de Resultado:**
 * Se realizarán pruebas de carga con JMeter, procesando primero los 100 pedidos y posteriormente los 400 pedidos, para cada caso se anotarán los resultados y se relizarán los ajustes necesarios
@@ -17,14 +21,14 @@
 |Tarea                                         | Horas |
 |----------------------------------------------|-------|
 | Elaboración de diagramas                     | 6     |
-| Preparación del entorno de prueba            | 6     |
-| Construcción de los componentes asociados    | 6     |
-| Ejecución del experimento                    | 6     |
-| Ejecución de Pruebas                         | 6     |
-| Ajustes e imprevistos                        | 12    |
-| Interpretación de Resultados                 | 6     |
-| Documentación                                | 4     |
-| **Total**                                    | **20**|
+| Preparación del entorno de prueba            | 4     |
+| Construcción de los componentes asociados    | 20    |
+| Ejecución del experimento                    | 4     |
+| Ejecución de Pruebas                         | 2     |
+| Ajustes e imprevistos                        | 6     |
+| Interpretación de Resultados                 | 4     |
+| Documentación                                | 6     |
+| **Total**                                    | **52**|
 
 
 ## Diagramas
