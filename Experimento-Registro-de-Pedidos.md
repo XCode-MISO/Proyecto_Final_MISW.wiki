@@ -7,8 +7,11 @@
 * Procesar hasta 400 pedidos por minuto por periodos de una hora.
 
 **Tecnologías:**
+* GCP- Pub Sub
+* PostgreSQL
 
 **Interpretación de Resultado:**
+* Se realizarán pruebas de carga con JMeter, procesando primero los 100 pedidos y posteriormente los 400 pedidos, para cada caso se anotarán los resultados y se relizarán los ajustes necesarios
 
 **Esfuerzo Asociado:**
 |Tarea                                         | Horas |
@@ -18,7 +21,9 @@
 | Construcción de los componentes asociados    | 6     |
 | Ejecución del experimento                    | 6     |
 | Ejecución de Pruebas                         | 6     |
-| Interpretación de Resultados y Documentación | 6     |
+| Ajustes e imprevistos                        | 12    |
+| Interpretación de Resultados                 | 6     |
+| Documentación                                | 4     |
 | **Total**                                    | **20**|
 
 
