@@ -7,7 +7,7 @@
 * Procesar hasta 400 pedidos por minuto por periodos de una hora.
 
 **Tecnologías:**
-* Google Kubernetes Engine (GKE) / Cloud Run
+* Google Kubernetes Engine (GKE)
 * Pub / Sub
 * API Gateway
 * Postgresql
