@@ -1,6 +1,14 @@
 Descripción del Experimento
 
 ## Diagramas
+### Vista Funcional
+![vista_funcional](https://github.com/user-attachments/assets/64655b06-d570-45a9-bae1-263509b8dad4)
+
+### Vista de Despliegue
+
+### Vista de Información
+
+### Vista de Concurrencia
 
 ## Patrones de Diseño Utilizados y su Justificación
 A continuación, se describen los patrones de diseño aplicados en la arquitectura del sistema, junto con su justificación en relación con los Atributos de Calidad del Sistema (ASRs). 
