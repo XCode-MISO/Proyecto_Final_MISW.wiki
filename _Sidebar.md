@@ -51,6 +51,14 @@
 
   * [Vision de Arquitectura](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Vision-de-Arquitectura)
   * [Escenarios de Calidad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Escenarios-de-Calidad)
-
 </details>
+
+<details>
+  <summary>Experimentos de Arquitectura</summary>
+
+  * [Registro de Pedidos](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Experimento-Registro-de-Pedidos)
+  * Recomendación para distribución de productos en tiendas
+</details>
+
+
 
