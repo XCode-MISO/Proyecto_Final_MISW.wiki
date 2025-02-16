@@ -3,26 +3,26 @@
  Escalabilidad del Sistema en la Generación de recomendaciones para la distribución de productos en tiendas al subir videos
 
 ## Propósito del experimento
- Evaluar la escalabilidad del microservicio de subida de videos, incluyendo la generación de recomendaciones dummy, el almacenamiento de la información en una base de datos y la implementación del patrón CQRS, con alta demanda, asegurando que el sistema pueda manejar la carga de usuarios esperada.
+ Evaluar la escalabilidad del microservicio de subida de videos, incluyendo la generación de recomendaciones dummy, el almacenamiento de la información en una base de datos y la implementación del patrón CQRS, con alta demanda, asegurando que el sistema pueda manejar la carga de usuarios esperada
 
 ## Resultados esperados
 
-Obtener información sobre la capacidad del sistema para manejar la carga de usuarios, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS.
-Identificar posibles cuellos de botella y áreas de mejora.
-Determinar si el sistema cumple con los criterios de aceptación.
+* 1. Obtener información sobre la capacidad del sistema para manejar la carga de usuarios, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS.
+* 1. Identificar posibles cuellos de botella y áreas de mejora.
+* 1. Determinar si el sistema cumple con los criterios de aceptación.
 
-## Recursos requeridos:
+## Recursos requeridos
 
-* GKE: Plataforma de orquestación de contenedores.
-* Flask: Framework web para desarrollo.
-* JMeter: Herramienta para simular la carga de usuarios.
-* Google Cloud Monitoring: Para recopilar métricas de rendimiento.
+* GKE: Plataforma de orquestación de contenedores
+* Flask: Framework web para desarrollo
+* JMeter: Herramienta para simular la carga de usuarios
+* Google Cloud Monitoring: Para recopilar métricas de rendimiento
 * Almacenamiento de objetos: Google Cloud Storage.
-* Base de datos: Google Cloud SQL.
+* Base de datos: Google Cloud SQL
 * Balanceador de carga: Para distribuir el tráfico entre las instancias del microservicio.
-* CQRS: Patrón de diseño para separar la lectura de escritura de los videos y recomendaciones.
+* CQRS: Patrón de diseño para separar la lectura de escritura de los videos y recomendaciones
 
-## Elementos de arquitectura involucrados:
+## Elementos de arquitectura involucrados
 
 * Microservicio de subida de videos con funcionalidad de recomendación dummy.
 * GKE: Plataforma de despliegue.
@@ -37,37 +37,37 @@ Determinar si el sistema cumple con los criterios de aceptación.
 Tiempo: 1 semana
 Horas hombre: 40 horas 
 
-# Hipótesis de diseño:
+# Hipótesis de diseño
 
 El sistema puede manejar la carga de 20 solicitudes por minuto de forma sostenida y hasta 100 solicitudes por minuto en periodos de una hora, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS, cumpliendo con los criterios de aceptación de un tiempo de respuesta menor a un minuto.
 
-## Punto de sensibilidad:
+## Punto de sensibilidad
 
 La capacidad del sistema para manejar la carga de usuarios subiendo videos, generando recomendaciones dummy y escribiendo en la base de datos.
 El tiempo de respuesta del sistema para la subida de videos, la generación de recomendaciones y la escritura en la base de datos.
-El uso de recursos del microservicio y la base de datos.
+El uso de recursos del microservicio y la base de datos
 
-## Nivel de incertidumbre:
+## Nivel de incertidumbre
 
 Moderado. Se desconoce la capacidad real del sistema para manejar la carga de usuarios esperada, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS.
 10. Estilos de Arquitectura asociados al experimento:
 
-# Arquitectura de microservicios: 
+# Arquitectura de microservicios
 
-Permite la escalabilidad independiente del microservicio de subida de videos.
+Permite la escalabilidad independiente del microservicio de subida de videos
 
-## Tácticas de Arquitectura asociadas al experimento:
+## Tácticas de Arquitectura asociadas al experimento
 
 Despliegue en la nube (GKE): Permite el escalado horizontal del microservicio.
 Monitoreo: Para recopilar métricas de rendimiento y detectar posibles problemas.
 Balanceo de carga: Para distribuir el tráfico y asegurar la disponibilidad.
 CQRS: Para separar la lógica de lectura y escritura, mejorando la escalabilidad y el rendimiento.
 
-## Listado de componentes (Microservicios) involucrados en el experimento:
+## Listado de componentes (Microservicios) involucrados en el experimento
 
 * Microservicio de subida de videos con funcionalidad de recomendación dummy.
 
-## Listado de conectores involucrados en el experimento:
+## Listado de conectores involucrados en el experimento
 
 No aplica.
 
@@ -81,7 +81,7 @@ No aplica.
 * Base de datos: Google Cloud SQL
 * Balanceador de carga: Balanceador de carga de GKE
 
-## Distribución de actividades por integrante:
+## Distribución de actividades por integrante
 
 * Esneider Restrepo: Desarrollar el microservicio de subida de videos con Flask, incluyendo la funcionalidad de recomendación dummy con almacenamiento en base de datos utilizando el patrón CQRS. Desplegar el microservicio en GKE, configurar el balanceador de carga, configurar Google Cloud Monitoring y configurar la base de datos.
 * Andres Losada: Configurar JMeter para simular la carga de usuarios.
