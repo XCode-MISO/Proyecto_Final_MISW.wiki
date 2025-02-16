@@ -95,3 +95,18 @@ No aplica.
 * **Andres Losada**: Configurar K6 para simular la carga de usuarios.
 * **Esneider Restrepo**: Ejecutar el experimento y recopilar las métricas de rendimiento, incluyendo las métricas de la base de datos.
 * **Andres Losada**: Analizar los resultados y documentar las conclusiones.
+
+## Diagramas
+
+### Funcional
+
+![image](https://github.com/user-attachments/assets/256675a7-c431-4d2e-ab4c-366dd4ef4ef8)
+
+### Despliegue
+
+![image](https://github.com/user-attachments/assets/e5eda7cf-9737-4de5-80a3-f08430651181)
+
+### Concurrencia
+
+### Información
+
