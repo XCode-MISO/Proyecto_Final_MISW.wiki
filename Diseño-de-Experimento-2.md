@@ -104,7 +104,7 @@ No aplica.
 
 ### Despliegue
 
-![image](https://github.com/user-attachments/assets/d30830a8-01dd-4139-b53b-7cc6fdf2457e)
+![image](https://github.com/user-attachments/assets/60cf5b5e-00ff-4fb9-8f53-80aba71c8921)
 
 ### Concurrencia
 
