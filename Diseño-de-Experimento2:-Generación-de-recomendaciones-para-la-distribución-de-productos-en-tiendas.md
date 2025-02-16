@@ -83,7 +83,7 @@ No aplica.
 
 ## Distribución de actividades por integrante
 
-* **Esneider Restrepo**: Desarrollar el microservicio de subida de videos con Flask, incluyendo la funcionalidad de recomendación dummy con almacenamiento en base de datos utilizando el patrón CQRS. Desplegar el microservicio en GKE, configurar el balanceador de carga, configurar Google Cloud Monitoring y configurar la base de datos.
+* **Esneider Restrepo**: Desarrollar el microservicio de subida de videos con Flask utilizando el patrón CQRS, incluyendo la funcionalidad de recomendación dummy con almacenamiento en base de datos. Desplegar el microservicio en GKE, configurar el balanceador de carga, configurar Google Cloud Monitoring y configurar la base de datos.
 * **Andres Losada**: Configurar JMeter para simular la carga de usuarios.
 * **Esneider Restrepo**: Ejecutar el experimento y recopilar las métricas de rendimiento, incluyendo las métricas de la base de datos.
 * **Andres Losada**: Analizar los resultados y documentar las conclusiones.
