@@ -7,9 +7,9 @@
 
 ## Resultados esperados
 
-* 1. Obtener información sobre la capacidad del sistema para manejar la carga de usuarios, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS.
-* 1. Identificar posibles cuellos de botella y áreas de mejora.
-* 1. Determinar si el sistema cumple con los criterios de aceptación.
+* Obtener información sobre la capacidad del sistema para manejar la carga de usuarios, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS.
+* Identificar posibles cuellos de botella y áreas de mejora.
+* Determinar si el sistema cumple con los criterios de aceptación.
 
 ## Recursos requeridos
 
