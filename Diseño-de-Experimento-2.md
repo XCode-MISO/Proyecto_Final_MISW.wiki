@@ -1,6 +1,8 @@
 # Título del experimento
 
- Escalabilidad del Sistema en la Generación de recomendaciones para la distribución de productos en tiendas al subir videos
+Escalabilidad del Sistema en la Generación de recomendaciones para la distribución de productos en tiendas al subir videos
+
+# [Historia de Arquitectura Asociada](https://miso-xcode-proyecto-final.atlassian.net/browse/MISOXCODE-132)
 
 ## Propósito del experimento
  Evaluar la escalabilidad del microservicio de subida de videos, incluyendo la generación de recomendaciones dummy, el almacenamiento de la información en una base de datos y la implementación del patrón CQRS, con alta demanda, asegurando que el sistema pueda manejar la carga de usuarios esperada
@@ -72,12 +74,18 @@ Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesa
 
 ## Listado de componentes (Microservicios) involucrados en el experimento
 
-* Microservicio de subida de videos con funcionalidad de recomendación dummy.
-* Microservicio de logística para consultar productos, especialmente el endpoint de consulta de productos de proveedores.
+| Microservicio | Propósito | Tecnología |
+| --- | --- | ---|
+| Recomendación de Videos | Se espera que la carga de videos de distribuya entre varias instancias de video y el así se paralelice su procesamiento. El microservicio con autoescalamiento deberá soportar hasta 100 videos por minuto durante 1 hora. 1.6 videos por segundo. | Flask, GKE. |
+| Consula de Productos | Se espera que haya un microservicio para hacer Consultas, siguiento el patrón CQRS, que permita hacer consultas al servicio de recomendación de videos. Las consultas serán de  |
+
 
 ## Listado de conectores involucrados en el experimento
 
-No aplica.
+| Conector | Comportamiento | Tecnología |
+| ---- | ---- | ---- |
+| Procesar video | El conector de procesar video debe ser capaz de mantener la conexión abierta mientras se hace el procesamiento del video | Flask |
+| Buscar Productos Disponibles | El conector de buscar productos disponibles debe poder hacer consultas según las sugerencias obtenidas por el módulo de procesamiento de video |
 
 ## Tecnología asociada con el experimento:
 
