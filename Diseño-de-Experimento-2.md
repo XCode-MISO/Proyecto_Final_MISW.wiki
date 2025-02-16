@@ -77,7 +77,7 @@ Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesa
 | Microservicio | Propósito | Tecnología |
 | --- | --- | ---|
 | Recomendación de Videos | Se espera que la carga de videos de distribuya entre varias instancias de video y el así se paralelice su procesamiento. El microservicio con autoescalamiento deberá soportar hasta 100 videos por minuto durante 1 hora. 1.6 videos por segundo. | Flask, GKE. |
-| Consula de Productos | Se espera que haya un microservicio para hacer Consultas, siguiento el patrón CQRS, que permita hacer consultas al servicio de recomendación de videos. Las consultas serán de  |
+| Consulta de Productos | Se espera que haya un microservicio para hacer Consultas, siguiento el patrón CQRS, que permita hacer consultas al servicio de recomendación de videos. Las consultas serán de los productos recomendados | Flask, GKE | 
 
 
 ## Listado de conectores involucrados en el experimento
@@ -85,7 +85,7 @@ Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesa
 | Conector | Comportamiento | Tecnología |
 | ---- | ---- | ---- |
 | Procesar video | El conector de procesar video debe ser capaz de mantener la conexión abierta mientras se hace el procesamiento del video | Flask |
-| Buscar Productos Disponibles | El conector de buscar productos disponibles debe poder hacer consultas según las sugerencias obtenidas por el módulo de procesamiento de video |
+| Buscar Productos Disponibles | El conector de buscar productos disponibles debe poder hacer consultas según las sugerencias obtenidas por el módulo de procesamiento de video | Flask |
 
 ## Tecnología asociada con el experimento:
 
