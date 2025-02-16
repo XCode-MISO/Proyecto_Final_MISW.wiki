@@ -55,7 +55,7 @@ El uso de recursos del microservicio y la base de datos
 
 ## Nivel de incertidumbre
 
-Moderado. Se desconoce la capacidad real del sistema para manejar la carga de usuarios esperada, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS.
+Moderado. Se desconoce la capacidad real del sistema para manejar la carga de usuarios esperada, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos, el procesamiento de videos y la implementación del patrón CQRS.
 
 # Arquitectura de microservicios
 
