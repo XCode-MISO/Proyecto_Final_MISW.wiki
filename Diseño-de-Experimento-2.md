@@ -100,7 +100,7 @@ No aplica.
 
 ### Funcional
 
-![image](https://github.com/user-attachments/assets/256675a7-c431-4d2e-ab4c-366dd4ef4ef8)
+![image](https://github.com/user-attachments/assets/178078ce-a4d3-4fbf-a9a6-4412968b8c4f)
 
 ### Despliegue
 
