@@ -7,7 +7,7 @@
 
 ## Resultados esperados
 
-* Obtener información sobre la capacidad del sistema para manejar la carga de usuarios, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS.
+* Obtener información sobre la capacidad del sistema para manejar la carga de usuarios, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos, la implementación del patrón CQRS y el almacenamiento y procesamiento del video.
 * Identificar posibles cuellos de botella y áreas de mejora.
 * Determinar si el sistema cumple con la hipotesis.
 
@@ -39,18 +39,23 @@ Horas hombre: 40 horas
 
 # Hipótesis de diseño
 
-El sistema puede manejar la carga de 20 solicitudes por minuto de forma sostenida y hasta 100 solicitudes por minuto en periodos de una hora, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos, cumpliendo con los criterios de aceptación de un tiempo de respuesta menor a un minuto.
+El sistema puede manejar la carga de 20 solicitudes por minuto de forma sostenida y hasta 100 solicitudes por minuto en periodos de una hora, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y el almacenamiento y procesamiento de videos, cumpliendo con los criterios de aceptación de un tiempo de respuesta menor a un minuto.
 
 ## Punto de sensibilidad
+ 
+La capacidad del sistema para:
 
-La capacidad del sistema para manejar la carga de usuarios subiendo videos, generando recomendaciones dummy y escribiendo en la base de datos.  
-El tiempo de respuesta del sistema para la subida de videos, la generación de recomendaciones y la escritura en la base de datos.  
+* Manejar la carga de usuarios subiendo videos.  
+* Generando recomendaciones dummy.
+* Escribiendo en la base de datos.  
+* Procesando videos.
+
+El tiempo de respuesta del sistema para la subida y procesamiento de videos, la generación de recomendaciones y la escritura en la base de datos.  
 El uso de recursos del microservicio y la base de datos
 
 ## Nivel de incertidumbre
 
 Moderado. Se desconoce la capacidad real del sistema para manejar la carga de usuarios esperada, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos y la implementación del patrón CQRS.
-10. Estilos de Arquitectura asociados al experimento:
 
 # Arquitectura de microservicios
 
@@ -62,10 +67,13 @@ Despliegue en la nube (GKE): Permite el escalado horizontal del microservicio.
 Monitoreo: Para recopilar métricas de rendimiento y detectar posibles problemas.  
 Balanceo de carga: Para distribuir el tráfico y asegurar la disponibilidad.  
 CQRS: Para separar la lógica de lectura y escritura, mejorando la escalabilidad y el rendimiento.  
+Paralelización: Se aplica la paralelización del procesamiento de videos para poder soportar una mayor carga de videos. Al finalizar el procesamiento se hace la consulta de la recomendación de un video.  
+Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesamiento de videos que escalan de manera automática mediante la configuración del deployment de Kubernetes.
 
 ## Listado de componentes (Microservicios) involucrados en el experimento
 
 * Microservicio de subida de videos con funcionalidad de recomendación dummy.
+* Microservicio de logística para consultar productos, especialmente el endpoint de consulta de productos de proveedores.
 
 ## Listado de conectores involucrados en el experimento
 
@@ -75,10 +83,10 @@ No aplica.
 
 * Lenguaje de programación: Python
 * Plataforma de despliegue: GKE
-* Herramientas de simulación: JMeter
+* Herramientas de simulación: K6s
 * Sistema de monitoreo: Google Cloud Monitoring
 * Almacenamiento de objetos: Google Cloud Storage
-* Base de datos: Google Cloud SQL
+* Base de datos: Google Cloud SQL y PostgreSQL
 * Balanceador de carga: Balanceador de carga de GKE
 
 ## Distribución de actividades por integrante
