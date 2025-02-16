@@ -13,14 +13,14 @@ Determinar si el sistema cumple con los criterios de aceptación.
 
 ## Recursos requeridos:
 
-GKE: Plataforma de orquestación de contenedores.
-Flask: Framework web para desarrollo.
-JMeter: Herramienta para simular la carga de usuarios.
-Google Cloud Monitoring: Para recopilar métricas de rendimiento.
-Almacenamiento de objetos: Google Cloud Storage.
-Base de datos: Google Cloud SQL.
-Balanceador de carga: Para distribuir el tráfico entre las instancias del microservicio.
-CQRS: Patrón de diseño para separar la lectura de escritura de los videos y recomendaciones.
+* GKE: Plataforma de orquestación de contenedores.
+* Flask: Framework web para desarrollo.
+* JMeter: Herramienta para simular la carga de usuarios.
+* Google Cloud Monitoring: Para recopilar métricas de rendimiento.
+* Almacenamiento de objetos: Google Cloud Storage.
+* Base de datos: Google Cloud SQL.
+* Balanceador de carga: Para distribuir el tráfico entre las instancias del microservicio.
+* CQRS: Patrón de diseño para separar la lectura de escritura de los videos y recomendaciones.
 
 ## Elementos de arquitectura involucrados:
 
