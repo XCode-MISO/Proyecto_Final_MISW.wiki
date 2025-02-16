@@ -79,7 +79,6 @@ Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesa
 | Recomendación de Videos | Se espera que la carga de videos de distribuya entre varias instancias de video y el así se paralelice su procesamiento. El microservicio con autoescalamiento deberá soportar hasta 100 videos por minuto durante 1 hora. 1.6 videos por segundo. | Flask, GKE. |
 | Consulta de Productos | Se espera que haya un microservicio para hacer Consultas, siguiento el patrón CQRS, que permita hacer consultas al servicio de recomendación de videos. Las consultas serán de los productos recomendados | Flask, GKE | 
 
-
 ## Listado de conectores involucrados en el experimento
 
 | Conector | Comportamiento | Tecnología |
@@ -109,11 +108,11 @@ Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesa
 
 ### Funcional
 
-![image](https://github.com/user-attachments/assets/178078ce-a4d3-4fbf-a9a6-4412968b8c4f)
+![image](https://github.com/user-attachments/assets/578cc0f2-7a1c-498c-8d46-762dc80beed9)
 
 ### Despliegue
 
-![image](https://github.com/user-attachments/assets/60cf5b5e-00ff-4fb9-8f53-80aba71c8921)
+![image](https://github.com/user-attachments/assets/b6dea30a-904f-4f43-8ca6-d27417652676)
 
 ### Concurrencia
 
