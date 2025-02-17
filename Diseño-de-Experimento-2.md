@@ -95,6 +95,7 @@ Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesa
 * Almacenamiento de objetos: Google Cloud Storage
 * Base de datos: Google Cloud SQL y PostgreSQL
 * Balanceador de carga: Balanceador de carga de GKE
+* Cloud Pub/Sub
 
 ## Distribución de actividades por integrante
 
