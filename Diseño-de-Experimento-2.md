@@ -38,7 +38,7 @@ Escalabilidad del Sistema en la Generación de recomendaciones para la distribuc
 
 ## Esfuerzo estimado:
 
-Tiempo: 2 semanas
+Tiempo
 Horas hombre: 40 horas 
 
 # Hipótesis de diseño
