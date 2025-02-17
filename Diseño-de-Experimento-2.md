@@ -115,6 +115,10 @@ Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesa
 ![image](https://github.com/user-attachments/assets/9b076ca6-d5bb-40a5-ab7d-933c434d5f09)
 
 ### Concurrencia
+![Diagrama de concurrencia](https://github.com/user-attachments/assets/4a4029cc-277b-4bb1-8a0e-b516358ef978)
+
 
 ### Información
+![Diagrama de informacion](https://github.com/user-attachments/assets/14cf28ba-e470-4e7d-9aca-7d2c8f0cc822)
+
 
