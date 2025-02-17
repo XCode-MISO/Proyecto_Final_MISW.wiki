@@ -20,7 +20,7 @@
 
 ## Diagrama de despliegue:
 
-![Diagrama de Despliegue General](https://github.com/user-attachments/assets/b151e127-ce3b-4691-934a-7bc903dc02c9)
+![image](https://github.com/user-attachments/assets/e2eb7e85-5ca0-4a6a-803a-2b9d04566d71)
 
 
 
