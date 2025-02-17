@@ -20,7 +20,5 @@
 
 ## Diagrama de despliegue:
 
-![image](https://github.com/user-attachments/assets/e2eb7e85-5ca0-4a6a-803a-2b9d04566d71)
-
-
+![image](https://github.com/user-attachments/assets/6583090e-7166-4dd8-b5c0-457e01f3adb5)
 
