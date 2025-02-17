@@ -1,3 +1,4 @@
+
 ## Descripción del Experimento
 **Propósito:**
 * Validar que los componentes dispuestos en la arquitectura propuesta nos ayude a cumplir con los requisitos de calidad necesarios para la implementación de la solución
@@ -121,5 +122,3 @@ A continuación, se describen los patrones de diseño aplicados en la arquitectu
 
 ## Conclusión 
 El diseño basado en microservicios con patrones como Event-Driven Architecture, CQRS, API Gateway y Load Balancing permite un sistema altamente escalable, disponible y optimizado. Se logra una arquitectura flexible que satisface los requerimientos de integración, procesamiento en alta demanda y seguridad del sistema. 
-
-Este diseño garantiza el cumplimiento de los ASRs del proyecto, asegurando eficiencia, escalabilidad y disponibilidad en operaciones críticas. 
