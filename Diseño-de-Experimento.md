@@ -141,6 +141,23 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 
 ---
 
+## Diagramas
+
+### Funcional
+
+![Diagramas de Arquitectura CPP - Componenetes Experimento](https://github.com/user-attachments/assets/3a25edcd-6b07-40fe-b80c-4be844f55734)
+
+
+### Despliegue
+
+![Diagramas de Arquitectura CPP - Despliegue experimento](https://github.com/user-attachments/assets/22e5ddfb-45b9-4182-a2a0-8adbbb2f4764)
+
+### Concurrencia
+
+![Diagramas de Arquitectura CPP - Concurrencia experimento](https://github.com/user-attachments/assets/d490947e-e70a-40c4-a175-1996d88df905)
+
+---
+
 ## Ejemplo de Script de k6
 El siguiente script de k6 simula el flujo completo, midiendo el tiempo desde que se recibe el `jobID` hasta la obtención de la recomendación final:
 
@@ -193,18 +210,4 @@ export default function () {
 ---
 
 
-## Diagramas
-
-### Funcional
-
-![Diagramas de Arquitectura CPP - Componenetes Experimento](https://github.com/user-attachments/assets/3a25edcd-6b07-40fe-b80c-4be844f55734)
-
-
-### Despliegue
-
-![Diagramas de Arquitectura CPP - Despliegue experimento](https://github.com/user-attachments/assets/22e5ddfb-45b9-4182-a2a0-8adbbb2f4764)
-
-### Concurrencia
-
-![Diagramas de Arquitectura CPP - Patron CQRS y EDA (2)](https://github.com/user-attachments/assets/072982f6-1ebe-4c46-a1f4-ed80f1c46cac)
 
