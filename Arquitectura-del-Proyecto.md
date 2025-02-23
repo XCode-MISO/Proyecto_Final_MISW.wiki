@@ -17,5 +17,6 @@
 ## Diagrama de dominio:
 
 
-![Diagramas de Arquitectura CPP - Informacion](https://github.com/user-attachments/assets/ad2f4d7e-dff5-47ce-97de-f409a813c608)
+![Diagramas de Arquitectura CPP - Informacion (1)](https://github.com/user-attachments/assets/62cf7b77-4116-42cd-bb57-29e903c4ff7f)
+
 
