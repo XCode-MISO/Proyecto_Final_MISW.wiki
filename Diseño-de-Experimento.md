@@ -1,102 +1,194 @@
 # [Historia de Arquitectura Asociada](https://miso-xcode-proyecto-final.atlassian.net/browse/MISOXCODE-132)
 
 
-# Diseño del Experimento de Arquitectura para el Módulo de Recomendaciones
+# Diseño del Experimento - Módulo de Recomendaciones
 
-## Título de experimento
+---
+
+## Título del Experimento
 **Evaluación de Consistencia Eventual y Escalabilidad en el Módulo de Recomendaciones (CQRS y EDA)**
 
+---
+
+## Propósito del Experimento
+Validar que el flujo completo, desde que se confirma la subida del video (cuando el microservicio de *Recomendaciones-Command* sube el video a Cloud Storage y retorna el `jobID`) hasta que se genera la recomendación, se ejecute en **menos de 1 minuto**. Se busca experimentar con la replicación asíncrona (consistencia eventual) entre *Recomendaciones-Command* y *Recomendaciones-Query* y demostrar que el sistema puede soportar cargas de 20 a 100 solicitudes por minuto.
+
+---
+
+## Resultados Esperados
+- **Tiempo de Respuesta:** Flujo completo (desde que se recibe el `jobID`) en menos de 1 minuto.
+- **Capacidad de Carga:** Soporte para 20 solicitudes/min en condiciones normales y hasta 100 solicitudes/min en picos.
+- **Consistencia Eventual:** Replicación oportuna entre *Recomendaciones-Command* y *Recomendaciones-Query* (latencia baja).
+- **Control de Video:**   Se debe establecer un limite de tamaño o duración del video
+
+---
+
+## Recursos Requeridos
+- **Software:** Python, Flask, k6, pybreaker, herramientas de monitorización (Google Cloud Monitoring/Logging).
+- **Hardware/Infraestructura:** Google Kubernetes Engine (GKE), Cloud Storage, PostgreSQL en VPC separada.
+- **Librerías/Frameworks:** Flask, librerías para integración con Google Video Intelligence API.
+- **Plataforma de despliegue:** GKE, GCP API Gateway, GCP Pub/Sub, Cloud Functions.
+
+---
+
+## Elementos de Arquitectura Involucrados
+
+| ASR Asociado           | Elementos de Arquitectura                        | Vista/Modelo                  | Puntos de Sensibilidad                        |
+|------------------------|--------------------------------------------------|-------------------------------|-----------------------------------------------|
+| EC024           | Recomendaciones-Command, Recomendaciones-Query, Pub/Sub | COncurrencia CQRS y EDA             | Replicación asíncrona,  |
+
+---
+
 ## Hipótesis de Diseño
-**Hipótesis:**  
-La separación de responsabilidades entre el microservicio de _Recomendaciones-Command_ y el de _Recomendaciones-Query_, mediante la implementación de los patrones **CQRS** y **Event-Driven Architecture (EDA)**, permitirá alcanzar consistencia eventual en la replicación de datos y escalar el sistema para procesar entre 20 y 100 solicitudes por minuto, completando el flujo de recomendación en **menos de 1 minuto**.
+La separación de responsabilidades entre *Recomendaciones-Command* y *Recomendaciones-Query* (usando CQRS y EDA) permitirá lograr consistencia eventual y escalar el sistema para procesar entre 20 y 100 solicitudes por minuto, completando el flujo de recomendación en **menos de 1 minuto**.  
+*Nota:* El tiempo se cuenta a partir de que el video se sube a Cloud Storage y se retorna el `jobID`. La restricción de tamaño/duración (máximo 100 MB o 1 min) se aplica para evitar saturación.
 
-## Propósito
-- **Validar** que el flujo completo, desde la subida del video por parte del vendedor hasta la generación de la recomendación, se ejecute en menos de 1 minuto.
-- **Demostrar** que el uso de CQRS y EDA facilita la replicación asíncrona y la consistencia eventual entre el microservicio de comandos y el de consultas.
-- **Asegurar** que el sistema pueda manejar cargas de 20 a 100 solicitudes por minuto sin degradar el rendimiento.
+---
 
-## Respuesta Esperada
-- **Tiempo de Respuesta:** Cada flujo de recomendación debe completarse en **menos de 1 minuto**.
-- **Capacidad de Carga:** El sistema debe procesar **20 solicitudes/min** en condiciones normales y **hasta 100 solicitudes/min** durante picos sin afectar la calidad de la respuesta.
-- **Consistencia Eventual:** La replicación entre _Recomendaciones-Command_ y _Recomendaciones-Query_ debe actualizarse de forma oportuna, reflejando datos actualizados (por ejemplo, disponibilidad actual del inventario).
+## Nivel de Incertidumbre
+- **Moderado-Alto:**  
+  La incertidumbre radica en la latencia en la replicación asíncrona y la variabilidad en el procesamiento de videos (especialmente bajo cargas concurrentes), así como la capacidad de mantener la ventana de 1 minuto para la generación de recomendaciones.
 
+---
 
-## Interpretación de los Resultados
-- **Medición del Tiempo de Respuesta:** Se registrará el tiempo total desde que se sube el video hasta que se entrega la recomendación.  
-  - *Aprobado:* Tiempo promedio menor a 1 minuto.
-  - *Rechazado:* Tiempo promedio mayor a 1 minuto o alta variabilidad.
-- **Consistencia Eventual:** Se medirá la latencia entre la publicación del evento "VideoProcesado" y la actualización en _Recomendaciones-Query*.  
-  - *Aprobado:* Latencia aceptable (mínima ventana de inconsistencia).
-  - *Rechazado:* Retrasos significativos que impidan generar recomendaciones actualizadas.
+## Estilos de Arquitectura Asociados
+**Arquitectura de Microservicios:**  
+Cada microservicio opera de manera independiente, permitiendo actualizaciones y escalabilidad sin afectar a otros componentes.
 
-- **Uso de Recursos y Escalabilidad:** Se analizará el uso de CPU, memoria y la capacidad de escalado automático en GKE para soportar la carga pico.
+**Análisis (ASRs):**
+- **Favorece:**  
+  - *Mantenibilidad y Evolución:* Actualización independiente de microservicios (CQRS, Facade).  
+  - *Escalabilidad:* Posibilidad de escalar cada servicio según la demanda (EDA, API Gateway).  
+- **Desfavorece:**  
+  - *Latencia:* Comunicación entre servicios puede aumentar la latencia.  
+  - *Consistencia:* La replicación asíncrona introduce desafíos para mantener la consistencia inmediata.
 
-## Puntos de Sensibilidad
-- **Consistencia Eventual:** La latencia entre la publicación del evento y la actualización del modelo de consulta es crítica para garantizar recomendaciones basadas en datos recientes.
-- **Carga de Solicitudes:** El sistema debe mantener un rendimiento estable ante picos de 20 a 100 solicitudes/min.
-- **Integración con Servicios Externos:** La robustez en la comunicación con la Video Intelligence API y Google Maps API es esencial.
+---
 
+## Tácticas de Arquitectura Asociadas al Experimento
 
-## Tecnologias Usadas
-- **Google Kubernetes Engine (GKE):** Despliegue de microservicios desarrollados en Python/Flask.
-- **GCP API Gateway:** Centraliza y asegura el tráfico proveniente del frontend.
-- **GCP Pub/Sub:** Facilita la comunicación asíncrona entre _Recomendaciones-Command_ y _Recomendaciones-Query_.
-- **Cloud Functions:** Implementa el Facade Pattern para integrar la Video Intelligence API.
-- **Google Video Intelligence API:** Analiza los videos subidos y extrae metadatos.
-- **Cloud Storage:** Almacena temporalmente los videos si exceden los límites para solicitudes sin almacenamiento.
-- **PostgreSQL en VPC Separada:** Base de datos para persistir los datos, con esquemas diferenciados por microservicio.
-- **k6:** Herramienta para pruebas de carga, simulando 20 a 100 solicitudes por minuto.
-- **Google Cloud Monitoring/Logging:** Recolecta métricas y logs para el análisis del rendimiento y consistencia.
-
-## Tácticas y Patrones Utilizados
-- **CQRS Pattern:** Separa la lógica de escritura y lectura, mejorando escalabilidad, rendimiento y consistencia eventual.
-- **Event-Driven Architecture (EDA):** Permite una comunicación asíncrona y desacoplada mediante Pub/Sub, aumentando la tolerancia a fallos.
-- **API Gateway Pattern:** Centraliza el enrutamiento, facilitando la integración.
-
-## Componentes Involucrados en el Experimento
-
-- **Microservicios:**  
-  - *Recomendaciones-Command:* Procesa el video y registra la entidad `VideoProcess`.
-  - *Recomendaciones-Query:* Actualiza el modelo de consulta (`Recomendacion`) a partir de eventos.
-  - *Inventario* que interactúan mediante REST.
+| Táctica                     | Descripción                                                                                                                                  |
+|-----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| **CQRS Pattern**                 |Separa la lógica de escritura y lectura, mejorando la escalabilidad, el rendimiento y la consistencia eventual.                                  |
+| **Event-Driven Architecture (EDA)**      | Permite una comunicación asíncrona y desacoplada mediante Pub/Sub, aumentando la tolerancia a fallos.                      |
+| **Facade Pattern** | Simplifica la integración con la Video Intelligence API a través de Cloud Functions, encapsulando la complejidad. |
 
 
-## Conectores Involucrados en el Experimento
-- **HTTP/REST:**  
-  Se utiliza para la comunicación sincrónica entre el Cliente y el API Gateway, y desde el API Gateway hacia los microservicios.
-- **GCP Pub/Sub:**  
-  Facilita la comunicación asíncrona entre *Recomendaciones-Command* y *Recomendaciones-Query*
-- **Cloud Functions:**  
-  Actúa como interfaz para integrar la Video Intelligence API y publicar eventos en Pub/Sub.
+---
+
+## Listado de Componentes Involucrados
+
+| Microservicio                | Propósito y Comportamiento Esperado                                                               | Tecnología Asociada        |
+|------------------------------|---------------------------------------------------------------------------------------------------|----------------------------|
+| **Recomendaciones-Command**  | Recibe el video, lo sube a Cloud Storage y retorna el `jobID` para iniciar el conteo crítico.       | Python/Flask    |
+| **Recomendaciones-Query**    | Se suscribe a Pub/Sub, actualiza su modelo de consulta con la información procesada y consulta Inventario. | Python/Flask               |
+| **Inventario**               | Proporciona datos en tiempo real para filtrar productos disponibles.                              | Python/Flask, PostgreSQL   |
+| **API Gateway**              | Centraliza el enrutamiento y la seguridad de las solicitudes desde el frontend.                   | GCP API Gateway            |
+| **Cloud Functions**          | Actúa como fachada para integrar la Video Intelligence API y publicar eventos en Pub/Sub.         | Cloud Functions, Python    |
+| **Cloud Storage**            | Almacena temporalmente los videos para su procesamiento asíncrono.                                | Cloud Storage              |
+
+---
+
+## Listado de Conectores Involucrados
+
+| Conector                  | Comportamiento Deseado                                             | Tecnología Asociada             |
+|---------------------------|--------------------------------------------------------------------|---------------------------------|
+| **HTTP/REST**             | Comunicación sincrónica entre Frontend, API Gateway y microservicios. | GCP API Gateway, Python/Flask   |
+| **GCP Pub/Sub**           | Comunicación asíncrona para la publicación y suscripción de eventos.  | GCP Pub/Sub                     |
+| **Cloud Functions**       | Actúa como interfaz (facade) entre el microservicio y la Video Intelligence API. | Cloud Functions, Python         |
+| **Conexiones de Base de Datos** | Comunicación segura entre GKE y PostgreSQL en VPC separada.             | VPC Peering, Private Service Connect |
+
+---
+
+## Tecnología Asociada con el Experimento
+- **Lenguaje de Programación:** Python  
+- **Framework de Desarrollo:** Flask  
+- **Plataforma de Despliegue:** Google Kubernetes Engine (GKE)  
+- **Base de Datos:** PostgreSQL en VPC separada  
+- **Pruebas de Carga:** k6  
+- **Monitorización y Logging:** Google Cloud Monitoring/Logging  
+- **Librerías y Herramientas:**Flask Google Cloud SDK
+
+---
+
+## Distribución de Actividades (Esfuerzo Asociado)
 
 
 
-## Esfuerzos Asociados
-- **Configuración del Entorno:**  
-  Desplegar el clúster de GKE, configurar el API Gateway, Pub/Sub, Cloud Functions, Cloud Storage y la instancia de PostgreSQL en una VPC separada.
-- **Desarrollo e Integración:**  
-  Implementar los microservicios en Python/Flask, aplicando CQRS en el módulo de recomendaciones, integrando la fachada con Cloud Functions para la Video Intelligence API.
-- **Pruebas y Monitorización:**  
-  Desarrollar pruebas de carga con k6, monitorear el desempeño con Google Cloud Monitoring/Logging y analizar las métricas para ajustar la escalabilidad y la replicación.
-- **Iteración y Optimización:**  
-  Ajustar la configuración y la arquitectura en base a los resultados de las pruebas para cumplir con los requisitos de tiempo de respuesta, consistencia y escalabilidad.
+| Actividad                                | Descripción                                                                                                                    | Esfuerzo Estimado (Horas Hombre) |
+|------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
+| **Configuración del Entorno**            | Despliegue del clúster de GKE, configuración de API Gateway, Pub/Sub, Cloud Functions, Cloud Storage y PostgreSQL en VPC separada. | 20                               |
+| **Desarrollo de Microservicios (Backend)** | Implementación de microservicios en Python/Flask, especialmente *Recomendaciones-Command* y *Recomendaciones-Query* aplicando CQRS. | 40                               |
+| **Integración de Servicios Externos**      | Desarrollo de la integración con la Video Intelligence API mediante Cloud Functions (Facade Pattern) y publicación de eventos en Pub/Sub. | 30                               |                           |
+| **Pruebas de Carga y Monitorización**      | Desarrollo y ejecución de scripts de carga con k6 y configuración de Google Cloud Monitoring/Logging para análisis de métricas.   | 20                               |
+| **Iteración, Optimización y Documentación** | Ajustes en la configuración, análisis de resultados y documentación final del experimento.                                      | 20                               |
+| **Total Aproximado**                       |                                                                                                                                | **130 Horas Hombre**             |
+         |
 
+
+---
 
 ## Estrategia para Lograr la Consistencia Eventual
-1. **Publicacion de Eventos con Pub/Sub:**  
-   - El microservicio _Recomendaciones-Command_ procesa el video y registra la información en la entidad `VideoProcess`. Luego, publica un evento "VideoProcesado" en Pub/Sub, incluyendo los metadatos relevantes.
-   
-2. **Suscripcion y Actualizacion en Recomendaciones-Query:**  
-   - El microservicio _Recomendaciones-Query_ se suscribe al tópico de Pub/Sub. Al recibir el evento, actualiza su modelo de consulta en la entidad `Recomendacion` con los datos denormalizados y, de forma sincrónica, consulta al microservicio de Inventario para filtrar productos no disponibles.
-   
-3. **Monitorizacion y Ajustes:**  
-   - Se utilizarán herramientas de monitorización (Google Cloud Monitoring/Logging) para medir la latencia entre la publicación y la actualización, ajustando parámetros de escalado y tiempos de espera para garantizar que la replicación se complete en menos de 1 minuto.
+1. **Subida de Video y Retorno de `jobID`:**  
+   - El microservicio *Recomendaciones-Command* recibe el video, lo sube a Cloud Storage y retorna inmediatamente el `jobID` al frontend. A partir de ese momento se inicia el tiempo crítico (1 minuto).
+2. **Procesamiento Asíncrono con Cloud Functions:**  
+   - Cloud Storage dispara una Cloud Function al detectar un nuevo video. Esta función invoca la Video Intelligence API de forma asíncrona y, una vez obtenidos los metadatos, publica el evento "VideoProcesado" en Pub/Sub.
+3. **Actualización en Recomendaciones-Query:**  
+   - *Recomendaciones-Query* se suscribe al tópico de Pub/Sub y, al recibir el evento, actualiza su modelo de consulta en la entidad `Recomendacion` con los datos denormalizados. Además, consulta al microservicio de Inventario para filtrar productos no disponibles.
+4. **Polling y Respuesta Final:**  
+   - El cliente (o k6) realiza polling a *Recomendaciones-Query* utilizando el `jobID` hasta que la recomendación esté lista. Luego, se obtiene y se muestra la recomendación final.
 
-## Conclusiones Esperadas
-- **Tiempo de Respuesta:** El flujo completo (desde la subida del video hasta la generación de la recomendación) debe completarse en **menos de 1 minuto**.
-- **Consistencia Eventual:** La replicación de datos entre _Recomendaciones-Command_ y _Recomendaciones-Query_ debe ser oportuna, garantizando que las recomendaciones se basen en información actualizada.
-- **Escalabilidad:** El sistema debe soportar picos de hasta **100 solicitudes por minuto** sin degradar el rendimiento.
 
+---
+
+## Ejemplo de Script de k6
+El siguiente script de k6 simula el flujo completo, midiendo el tiempo desde que se recibe el `jobID` hasta la obtención de la recomendación final:
+
+```javascript
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+import { Trend } from 'k6/metrics';
+
+let processingTime = new Trend('processing_time');
+
+export let options = {
+  vus: 50,        // Número de usuarios virtuales concurrentes
+  duration: '10m' // Duración total de la prueba
+};
+
+export default function () {
+  // Paso 1: Subida del video
+  let uploadRes = http.post('https://api.example.com/upload', { /* datos del video */ });
+  check(uploadRes, {
+    'upload success': (r) => r.status === 200 && r.json('jobId') !== undefined,
+  });
+  
+  let jobId = uploadRes.json('jobId');
+  
+  // Se inicia el tiempo crítico a partir de que se recibe el jobID
+  let startTime = new Date().getTime();
+  
+  // Paso 2: Polling del estado del procesamiento
+  let processed = false;
+  while (!processed) {
+    let statusRes = http.get(`https://api.example.com/status/${jobId}`);
+    if (statusRes.status === 200 && statusRes.json('state') === 'processed') {
+      processed = true;
+    } else {
+      sleep(1);
+    }
+  }
+  
+  let endTime = new Date().getTime();
+  let totalProcessingTime = (endTime - startTime) / 1000; // en segundos
+  processingTime.add(totalProcessingTime);
+  
+  // Paso 3: Obtener la recomendación final
+  let recoRes = http.get(`https://api.example.com/recommendation/${jobId}`);
+  check(recoRes, { 'reco received': (r) => r.status === 200 });
+  
+  sleep(1);
+}
 
 ---
 
