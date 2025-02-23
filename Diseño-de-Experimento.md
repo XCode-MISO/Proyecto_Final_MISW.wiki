@@ -180,7 +180,7 @@ export let options = {
 
 export default function () {
   // Paso 1: Subida del video
-  let uploadRes = http.post('https://recomendaciones-cmd/upload', { /* datos del video */ });
+  let uploadRes = http.post('https://cpp.com/recomendaciones-cmd/upload', { /* datos del video */ });
   check(uploadRes, {
     'upload success': (r) => r.status === 200 && r.json('jobId') !== undefined,
   });
@@ -193,7 +193,7 @@ export default function () {
   // Paso 2: Polling del estado del procesamiento
   let processed = false;
   while (!processed) {
-    let statusRes = http.get(`https://api.example.com/status/${jobId}`);
+    let statusRes = http.get(`https://cpp.com/recommendation-query/status/${jobId}`);
     if (statusRes.status === 200 && statusRes.json('state') === 'processed') {
       processed = true;
     } else {
@@ -206,7 +206,7 @@ export default function () {
   processingTime.add(totalProcessingTime);
   
   // Paso 3: Obtener la recomendación final
-  let recoRes = http.get(`https://api.example.com/recommendation/${jobId}`);
+  let recoRes = http.get(`https://cpp.com/recommendation-query/${jobId}`);
   check(recoRes, { 'reco received': (r) => r.status === 200 });
   
   sleep(1);
