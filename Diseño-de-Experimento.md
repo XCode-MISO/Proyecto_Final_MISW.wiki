@@ -60,7 +60,7 @@ La separación de responsabilidades entre el microservicio de _Recomendaciones-C
   Facilita la comunicación asíncrona entre *Recomendaciones-Command* y *Recomendaciones-Query*
 - **Cloud Functions como Facade:**  
   Actúa como interfaz para integrar la Video Intelligence API y publicar eventos en Pub/Sub.
-- **Conexiones Seguras a la Base de Datos:**  
+
 
 
 ## Esfuerzos Asociados
