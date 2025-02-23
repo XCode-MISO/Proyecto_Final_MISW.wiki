@@ -19,12 +19,12 @@ Validar que el flujo completo, desde que se confirma la subida del video (cuando
 - **Tiempo de Respuesta:** Flujo completo (desde que se recibe el `jobID`) en menos de 1 minuto.
 - **Capacidad de Carga:** Soporte para 20 solicitudes/min en condiciones normales y hasta 100 solicitudes/min en picos.
 - **Consistencia Eventual:** Replicación oportuna entre *Recomendaciones-Command* y *Recomendaciones-Query* (latencia baja).
-- **Control de Video:**   Se debe establecer un limite de tamaño o duración del video
+- **Duración de Video:**   Se debería obtener un valor en el cual podamos definir un limite de tamaño o duración de los videos para que podamos cumplir con los tiempos y evitar saturació del sistema
 
 ---
 
 ## Recursos Requeridos
-- **Software:** Python, Flask, k6, pybreaker, herramientas de monitorización (Google Cloud Monitoring/Logging).
+- **Software:** Python, Flask, k6, herramientas de monitorización (Google Cloud Monitoring/Logging).
 - **Hardware/Infraestructura:** Google Kubernetes Engine (GKE), Cloud Storage, PostgreSQL en VPC separada.
 - **Librerías/Frameworks:** Flask, librerías para integración con Google Video Intelligence API.
 - **Plataforma de despliegue:** GKE, GCP API Gateway, GCP Pub/Sub, Cloud Functions.
