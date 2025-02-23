@@ -152,6 +152,11 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 
 ![Diagramas de Arquitectura CPP - Despliegue experimento](https://github.com/user-attachments/assets/22e5ddfb-45b9-4182-a2a0-8adbbb2f4764)
 
+### Información
+
+
+![Diagramas de Arquitectura CPP - Informacion experimento](https://github.com/user-attachments/assets/e7239559-de9a-492e-b89c-a83f3aec1f00)
+
 ### Concurrencia
 
 ![Diagramas de Arquitectura CPP - Concurrencia experimento](https://github.com/user-attachments/assets/d490947e-e70a-40c4-a175-1996d88df905)
