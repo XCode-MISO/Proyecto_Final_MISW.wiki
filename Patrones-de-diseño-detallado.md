@@ -23,8 +23,13 @@ El API Gateway centraliza la entrada de todas las solicitudes provenientes del f
 - **EC002:** Integración sin pérdida de datos.
 - **EC009, EC011, EC012:** Rendimiento y disponibilidad en la comunicación entre frontend y backend.
 
-**Justificación de la elección:**  
+**Justificación:**  
 El uso del API Gateway permite centralizar la autenticación y el enrutamiento, lo que garantiza que solo las solicitudes autenticadas sean procesadas por el backend. Esto simplifica la implementación de políticas de seguridad y monitorización, facilitando la escalabilidad y manteniendo una baja latencia en la interacción con el sistema. Además, al descargar la responsabilidad de la validación y encriptación (terminación TLS) del resto de los microservicios, se optimiza el rendimiento global del sistema.
+
+**Diagrama de secuencia que explica el uso del patrón**  
+
+![Diagramas de Arquitectura CPP - Patron API Gateway (1)](https://github.com/user-attachments/assets/65b73f44-444b-437e-abf3-07caee94092b)
+
 
 ---
 
@@ -50,7 +55,7 @@ Al separar la lógica de escritura de la de lectura, CQRS permite que cada parte
 
 ---
 
-## 3. Event-Driven Architecture (EDA / Observer Pattern)
+## 3. Event-Driven Architecture
 
 **Descripción:**  
 Este patrón utiliza un bus de eventos para desacoplar la comunicación entre microservicios. Los eventos se publican y consumen de manera asíncrona, permitiendo que cada componente reaccione a los cambios sin depender de una llamada directa.
@@ -65,6 +70,11 @@ Este patrón utiliza un bus de eventos para desacoplar la comunicación entre mi
 
 **Justificación:**  
 La arquitectura basada en eventos permite que los microservicios se comuniquen de forma desacoplada. Esto mejora la resiliencia del sistema, ya que un fallo en un componente no bloquea el procesamiento global, y permite escalar cada servicio de forma independiente. Además, la replicación de eventos facilita la actualización de modelos de consulta en el contexto de CQRS, asegurando que los datos se propaguen sin afectar la respuesta en tiempo real.
+
+
+**Vista de concurrencia través de un diagrama de secuencia que explica el uso del patrón CQRS y EDA**  
+
+![Diagramas de Arquitectura CPP - Patron CQRS y EDA](https://github.com/user-attachments/assets/66e66034-d14d-4de8-994f-287c63010ad0)
 
 ---
 
@@ -85,6 +95,11 @@ El Facade Pattern proporciona una interfaz simplificada para interactuar con ser
 **Justificación:**  
 El uso del Facade Pattern simplifica la interacción con la Video Intelligence API, encapsulando toda la lógica compleja (incluyendo manejo de errores y transformacion de datos) en una Cloud Function. Esto permite que el microservicio de Recomendaciones-Command se centre en su logica de negocio y delegue la integracion a un componente especializado. Además, la Cloud Function publica un evento en Pub/Sub, lo que desacopla el procesamiento y mejora la escalabilidad del sistema.
 
+**Diagrama de componentes que explica es uso del patron facade**  
+
+
+![Diagramas de Arquitectura CPP - Patron Facade](https://github.com/user-attachments/assets/90ec5a8d-21d0-47ef-a2df-52fbea4cb7e8)
+
 ---
 
 ## 5. Circuit Breaker Pattern
@@ -103,6 +118,12 @@ El Circuit Breaker Pattern monitorea las llamadas a servicios externos o a otros
 
 **Justificación:**  
 La implementación del Circuit Breaker Pattern permite detectar rápidamente fallos en la comunicación (por ejemplo, con Google Maps API) y redirigir las solicitudes a instancias alternativas o activar mecanismos de fallback. Esto evita que fallos temporales se conviertan en errores críticos que afecten a todo el sistema. Al integrarse en los microservicios (por ejemplo, usando la librería pybreaker en Python), se garantiza que, en caso de error, el sistema degrade su servicio de forma controlada, manteniendo la disponibilidad y reduciendo la latencia.
+
+
+**Vista de concurrencia través de un diagrama de secuencia que explica el uso del patrón Circuit Breaker**  
+
+
+![Diagramas de Arquitectura CPP - Patron circuit breaker](https://github.com/user-attachments/assets/ed0f5342-0952-4f87-a149-3468ae8e52aa)
 
 ---
 
