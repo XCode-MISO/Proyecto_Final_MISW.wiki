@@ -35,7 +35,7 @@ Validar que el flujo completo, desde que se confirma la subida del video (cuando
 
 | ASR Asociado           | Elementos de Arquitectura                        | Vista/Modelo                  | Puntos de Sensibilidad                        |
 |------------------------|--------------------------------------------------|-------------------------------|-----------------------------------------------|
-| EC024           | Recomendaciones-Command, Recomendaciones-Query, Pub/Sub | COncurrencia CQRS y EDA             | Replicación asíncrona,  |
+| EC024           | Recomendaciones-Command, Recomendaciones-Query, Pub/Sub | COncurrencia CQRS y EDA             | Replicación asíncrona  |
 
 ---
 
@@ -107,7 +107,7 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 - **Base de Datos:** PostgreSQL en VPC separada  
 - **Pruebas de Carga:** k6  
 - **Monitorización y Logging:** Google Cloud Monitoring/Logging  
-- **Librerías y Herramientas:**Flask Google Cloud SDK
+- **Librerías y Herramientas:** Flask Google Cloud SDK
 
 ---
 
@@ -118,7 +118,7 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 | Actividad                                | Descripción                                                                                                                    | Esfuerzo Estimado (Horas Hombre) |
 |------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
 | **Configuración del Entorno**            | Despliegue del clúster de GKE, configuración de API Gateway, Pub/Sub, Cloud Functions, Cloud Storage y PostgreSQL en VPC separada. | 20                               |
-| **Desarrollo de Microservicios (Backend)** | Implementación de microservicios en Python/Flask, especialmente *Recomendaciones-Command* y *Recomendaciones-Query* aplicando CQRS. | 40                               |
+| **Desarrollo de Microservicios (Backend)** | Implementación de microservicios en Python/Flask, *Recomendaciones-Command*, *Recomendaciones-Query* y *Inventarios* aplicando CQRS. | 40                               |
 | **Integración de Servicios Externos**      | Desarrollo de la integración con la Video Intelligence API mediante Cloud Functions (Facade Pattern) y publicación de eventos en Pub/Sub. | 30                               |                           |
 | **Pruebas de Carga y Monitorización**      | Desarrollo y ejecución de scripts de carga con k6 y configuración de Google Cloud Monitoring/Logging para análisis de métricas.   | 20                               |
 | **Iteración, Optimización y Documentación** | Ajustes en la configuración, análisis de resultados y documentación final del experimento.                                      | 20                               |
