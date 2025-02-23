@@ -58,7 +58,6 @@
 <details>
   <summary>Experimentos de Arquitectura</summary>
 
-  * [Registro de Pedidos](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Experimento-Registro-de-Pedidos)
   * [Recomendación para distribución de productos en tiendas](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Dise%C3%B1o-de-Experimento)
 </details>
 
