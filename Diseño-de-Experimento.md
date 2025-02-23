@@ -175,7 +175,7 @@ export let options = {
 
 export default function () {
   // Paso 1: Subida del video
-  let uploadRes = http.post('https://api.example.com/upload', { /* datos del video */ });
+  let uploadRes = http.post('https://recomendaciones-cmd/upload', { /* datos del video */ });
   check(uploadRes, {
     'upload success': (r) => r.status === 200 && r.json('jobId') !== undefined,
   });
@@ -207,7 +207,7 @@ export default function () {
   sleep(1);
 }
 
----
+
 
 
 
