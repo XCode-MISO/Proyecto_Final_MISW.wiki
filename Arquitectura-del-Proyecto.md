@@ -1,24 +1,21 @@
 # Diagramas de Arquitectura
 
-## Diagrama de contexto: 
-
-![Diagrama Contexto General](https://github.com/user-attachments/assets/500e2c6d-9669-4b25-beda-db496b0b9f12)
-
-
 
 ## Diagrama de dominio:
 
-![Diagrama de Dominio_Clases General](https://github.com/user-attachments/assets/3528fd1d-b461-4922-b725-b5dfc6895f87)
+
+![Diagramas de Arquitectura CPP - Informacion](https://github.com/user-attachments/assets/ad2f4d7e-dff5-47ce-97de-f409a813c608)
 
 
 
 ## Diagrama de Componente:
 
-![Diagrama Funcional  General](https://github.com/user-attachments/assets/ee017ddc-acda-4ba5-895a-87fd085d9723)
+![Diagramas de Arquitectura CPP - Compenentes](https://github.com/user-attachments/assets/119da6cf-5345-4ffd-815f-d7bd806675bd)
 
 
 
 ## Diagrama de despliegue:
 
-![image](https://github.com/user-attachments/assets/6583090e-7166-4dd8-b5c0-457e01f3adb5)
+
+![Diagramas de Arquitectura CPP - Despliegue](https://github.com/user-attachments/assets/32326fc8-2f75-4830-809c-cbdfc1f5c4b4)
 
