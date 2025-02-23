@@ -1,132 +1,100 @@
-# Título del experimento
-
-Escalabilidad del Sistema en la Generación de recomendaciones para la distribución de productos en tiendas al subir videos
-
 # [Historia de Arquitectura Asociada](https://miso-xcode-proyecto-final.atlassian.net/browse/MISOXCODE-132)
 
-## Propósito del experimento
- Evaluar la escalabilidad del microservicio de subida de videos, incluyendo la generación de recomendaciones dummy, el almacenamiento de la información en una base de datos y la implementación del patrón CQRS, con alta demanda, asegurando que el sistema pueda manejar la carga de usuarios esperada
 
-## Resultados esperados
+# Diseño del Experimento de Arquitectura para el Módulo de Recomendaciones
 
-* Obtener información sobre la capacidad del sistema para manejar la carga de usuarios, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos, la implementación del patrón CQRS y el almacenamiento y procesamiento del video.
-* Identificar posibles cuellos de botella y áreas de mejora.
-* Determinar si el sistema cumple con la hipotesis.
+## Título de experimento
+**Evaluación de Consistencia Eventual y Escalabilidad en el Módulo de Recomendaciones (CQRS y EDA)**
 
-## Recursos requeridos
+## Hipótesis de Diseño
+**Hipótesis:**  
+La separación de responsabilidades entre el microservicio de _Recomendaciones-Command_ y el de _Recomendaciones-Query_, mediante la implementación de los patrones **CQRS** y **Event-Driven Architecture (EDA)**, permitirá alcanzar consistencia eventual en la replicación de datos y escalar el sistema para procesar entre 20 y 100 solicitudes por minuto, completando el flujo de recomendación en **menos de 1 minuto**.
 
-* GKE: Plataforma de orquestación de contenedores  
-* Flask: Framework web para desarrollo  
-* K6: Herramienta para simular la carga de usuarios  
-* Google Cloud Monitoring: Para recopilar métricas de rendimiento  
-* Almacenamiento de objetos: Google Cloud Storage.  
-* Base de datos: Google Cloud SQL  
-* Balanceador de carga: Para distribuir el tráfico entre las instancias del microservicio.  
-* CQRS: Patrón de diseño para separar la lectura de escritura de los videos y recomendaciones 
-* Google Cloud Pub/Sub: Para la comunicación asíncrona entre el microservicio de videos, el worker y el microservicio de inventario.
+## Propósito
+- **Validar** que el flujo completo, desde la subida del video por parte del vendedor hasta la generación de la recomendación, se ejecute en menos de 1 minuto.
+- **Demostrar** que el uso de CQRS y EDA facilita la replicación asíncrona y la consistencia eventual entre el microservicio de comandos y el de consultas.
+- **Asegurar** que el sistema pueda manejar cargas de 20 a 100 solicitudes por minuto sin degradar el rendimiento.
 
-## Elementos de arquitectura involucrados
-
-* Microservicio de subida de videos con funcionalidad de recomendación dummy.
-* GKE: Plataforma de despliegue.
-* JMeter: Herramienta para simular la carga de usuarios.
-* Balanceador de carga: Para distribuir el tráfico.
-* Almacenamiento de objetos: Para almacenar los videos.
-* Base de datos: Para almacenar metadatos de los videos y las recomendaciones.
-* CQRS: Implementado dentro del microservicio.
-* Google Cloud Pub/Sub: Para la comunicación asíncrona.
-
-## Esfuerzo estimado:
-
-Tiempo
-Horas hombre: 40 horas 
-
-# Hipótesis de diseño
-
-El sistema puede manejar la carga de 20 solicitudes por minuto de forma sostenida y hasta 100 solicitudes por minuto en periodos de una hora, incluyendo la generación de recomendaciones dummy con consulta asíncrona al inventario, el procesamiento asíncrono de videos, el almacenamiento en base de datos y la implementación del patrón CQRS, cumpliendo con los criterios de aceptación de un tiempo de respuesta menor a un minuto para la subida del video.
+## Respuesta Esperada
+- **Tiempo de Respuesta:** Cada flujo de recomendación debe completarse en **menos de 1 minuto**.
+- **Capacidad de Carga:** El sistema debe procesar **20 solicitudes/min** en condiciones normales y **hasta 100 solicitudes/min** durante picos sin afectar la calidad de la respuesta.
+- **Consistencia Eventual:** La replicación entre _Recomendaciones-Command_ y _Recomendaciones-Query_ debe actualizarse de forma oportuna, reflejando datos actualizados (por ejemplo, disponibilidad actual del inventario).
 
 
-## Punto de sensibilidad
- 
-La capacidad del sistema para:
+## Interpretación de los Resultados
+- **Medición del Tiempo de Respuesta:** Se registrará el tiempo total desde que se sube el video hasta que se entrega la recomendación.  
+  - *Aprobado:* Tiempo promedio menor a 1 minuto.
+  - *Rechazado:* Tiempo promedio mayor a 1 minuto o alta variabilidad.
+- **Consistencia Eventual:** Se medirá la latencia entre la publicación del evento "VideoProcesado" y la actualización en _Recomendaciones-Query*.  
+  - *Aprobado:* Latencia aceptable (mínima ventana de inconsistencia).
+  - *Rechazado:* Retrasos significativos que impidan generar recomendaciones actualizadas.
 
-* Manejar la carga de usuarios subiendo videos.  
-* Generando recomendaciones dummy.
-* Escribiendo en la base de datos.  
-* Procesando videos.
+- **Uso de Recursos y Escalabilidad:** Se analizará el uso de CPU, memoria y la capacidad de escalado automático en GKE para soportar la carga pico.
 
-El tiempo de respuesta del sistema para la subida y procesamiento de videos, la generación de recomendaciones y la escritura en la base de datos.  
-El uso de recursos del microservicio y la base de datos
-
-## Nivel de incertidumbre
-
-Moderado. Se desconoce la capacidad real del sistema para manejar la carga de usuarios esperada, incluyendo la generación de recomendaciones dummy, el almacenamiento en base de datos, el procesamiento de videos y la implementación del patrón CQRS.
-
-# Arquitectura de microservicios
-
-Permite la escalabilidad independiente del microservicio de subida de videos
-
-## Tácticas de Arquitectura asociadas al experimento
-
-* Despliegue en la nube (GKE): Permite el escalado horizontal del microservicio.  
-* Monitoreo: Para recopilar métricas de rendimiento y detectar posibles problemas.  
-* Balanceo de carga: Para distribuir el tráfico y asegurar la disponibilidad.  
-* CQRS: Para separar la lógica de lectura y escritura, mejorando la escalabilidad y el rendimiento.  
-* Paralelización: Se aplica la paralelización del procesamiento de videos para poder soportar una mayor carga de videos. Al finalizar el procesamiento se hace la consulta de la recomendación de un video.  
-* Escalamiento Horizontal: Se mantienen varias copias del microservicio de procesamiento de videos que escalan de manera automática mediante la configuración del deployment de Kubernetes.
-* Procesamiento asíncrono: Para mejorar la escalabilidad y la experiencia del usuario.
-* Comunicación asíncrona: Para desacoplar los microservicios y mejorar la escalabilidad.
+## Puntos de Sensibilidad
+- **Consistencia Eventual:** La latencia entre la publicación del evento y la actualización del modelo de consulta es crítica para garantizar recomendaciones basadas en datos recientes.
+- **Carga de Solicitudes:** El sistema debe mantener un rendimiento estable ante picos de 20 a 100 solicitudes/min.
+- **Integración con Servicios Externos:** La robustez en la comunicación con la Video Intelligence API y Google Maps API es esencial.
 
 
+## Tecnologias Usadas
+- **Google Kubernetes Engine (GKE):** Despliegue de microservicios desarrollados en Python/Flask.
+- **GCP API Gateway:** Centraliza y asegura el tráfico proveniente del frontend.
+- **GCP Pub/Sub:** Facilita la comunicación asíncrona entre _Recomendaciones-Command_ y _Recomendaciones-Query_.
+- **Cloud Functions:** Implementa el Facade Pattern para integrar la Video Intelligence API.
+- **Google Video Intelligence API:** Analiza los videos subidos y extrae metadatos.
+- **Cloud Storage:** Almacena temporalmente los videos si exceden los límites para solicitudes sin almacenamiento.
+- **PostgreSQL en VPC Separada:** Base de datos para persistir los datos, con esquemas diferenciados por microservicio.
+- **k6:** Herramienta para pruebas de carga, simulando 20 a 100 solicitudes por minuto.
+- **Google Cloud Monitoring/Logging:** Recolecta métricas y logs para el análisis del rendimiento y consistencia.
 
-## Listado de componentes (Microservicios) involucrados en el experimento
+## Tácticas y Patrones Utilizados
+- **CQRS Pattern:** Separa la lógica de escritura y lectura, mejorando escalabilidad, rendimiento y consistencia eventual.
+- **Event-Driven Architecture (EDA):** Permite una comunicación asíncrona y desacoplada mediante Pub/Sub, aumentando la tolerancia a fallos.
+- **API Gateway Pattern:** Centraliza el enrutamiento, facilitando la integración.
 
-| Microservicio | Propósito | Tecnología |
-| --- | --- | ---|
-| Subida de Videos | Se espera que la carga de videos de distribuya entre varias instancias de video y el así se paralelice su procesamiento. El microservicio con autoescalamiento deberá soportar hasta 100 videos por minuto durante 1 hora. 1.6 videos por segundo. | Flask, GKE. |
-| Worker de procesamiento | Se espera que el microserivcio sea capaz de procesar videos y generar recomendacion en base al video y la consulta de productos. El microservicio con autoescalamiento deberá soportar hasta 100 videos por minuto durante 1 hora. 1.6 videos por segundo. | Flask, GKE. |
-| Consulta de Productos | Se espera que haya un microservicio para hacer Consultas, siguiento el patrón CQRS, que permita hacer consultas al servicio de recomendación de videos. Las consultas serán de los productos recomendados | Flask, GKE | 
+## Esfuerzos Asociados
+- **Configuración del Entorno:**  
+  Desplegar el clúster de GKE, configurar el API Gateway, Pub/Sub, Cloud Functions, Cloud Storage y la instancia de PostgreSQL en una VPC separada.
+- **Desarrollo e Integración:**  
+  Implementar los microservicios en Python/Flask, aplicando CQRS en el módulo de recomendaciones, integrando la fachada con Cloud Functions para la Video Intelligence API.
+- **Pruebas y Monitorización:**  
+  Desarrollar pruebas de carga con k6, monitorear el desempeño con Google Cloud Monitoring/Logging y analizar las métricas para ajustar la escalabilidad y la replicación.
+- **Iteración y Optimización:**  
+  Ajustar la configuración y la arquitectura en base a los resultados de las pruebas para cumplir con los requisitos de tiempo de respuesta, consistencia y escalabilidad.
 
-## Listado de conectores involucrados en el experimento
 
-| Conector | Comportamiento | Tecnología |
-| ---- | ---- | ---- |
-| Procesar video | El conector de procesar video debe ser capaz de mantener la conexión abierta mientras se hace el procesamiento del video | Flask |
-| Buscar Productos Disponibles | El conector de buscar productos disponibles debe poder hacer consultas según las sugerencias obtenidas por el módulo de procesamiento de video | Flask |
+## Estrategia para Lograr la Consistencia Eventual
+1. **Publicacion de Eventos con Pub/Sub:**  
+   - El microservicio _Recomendaciones-Command_ procesa el video y registra la información en la entidad `VideoProcess`. Luego, publica un evento "VideoProcesado" en Pub/Sub, incluyendo los metadatos relevantes.
+   
+2. **Suscripcion y Actualizacion en Recomendaciones-Query:**  
+   - El microservicio _Recomendaciones-Query_ se suscribe al tópico de Pub/Sub. Al recibir el evento, actualiza su modelo de consulta en la entidad `Recomendacion` con los datos denormalizados y, de forma sincrónica, consulta al microservicio de Inventario para filtrar productos no disponibles.
+   
+3. **Monitorizacion y Ajustes:**  
+   - Se utilizarán herramientas de monitorización (Google Cloud Monitoring/Logging) para medir la latencia entre la publicación y la actualización, ajustando parámetros de escalado y tiempos de espera para garantizar que la replicación se complete en menos de 1 minuto.
 
-## Tecnología asociada con el experimento:
+## Conclusiones Esperadas
+- **Tiempo de Respuesta:** El flujo completo (desde la subida del video hasta la generación de la recomendación) debe completarse en **menos de 1 minuto**.
+- **Consistencia Eventual:** La replicación de datos entre _Recomendaciones-Command_ y _Recomendaciones-Query_ debe ser oportuna, garantizando que las recomendaciones se basen en información actualizada.
+- **Escalabilidad:** El sistema debe soportar picos de hasta **100 solicitudes por minuto** sin degradar el rendimiento.
 
-* Lenguaje de programación: Python
-* Plataforma de despliegue: GKE
-* Herramientas de simulación: K6s
-* Sistema de monitoreo: Google Cloud Monitoring
-* Almacenamiento de objetos: Google Cloud Storage
-* Base de datos: Google Cloud SQL y PostgreSQL
-* Balanceador de carga: Balanceador de carga de GKE
-* Cloud Pub/Sub
 
-## Distribución de actividades por integrante
+---
 
-* **Esneider Restrepo**: Desarrollar el microservicio de subida de videos con Flask, incluyendo la funcionalidad de enviar mensajes a la cola de mensajes para el procesamiento asíncrono. Desplegar el microservicio en GKE, configurar el balanceador de carga, configurar Google Cloud Monitoring y configurar la base de datos para videos y recomendaciones
-* **Andres Losada**: Desarrollar el microservicio de inventario con Flask. Desplegar el microservicio en GKE y configurar la base de datos para inventario.
-* **Esneider Restrepo**: Desarrollar el microservicio worker con Flask, incluyendo la funcionalidad de recomendación dummy con consulta asíncrona al microservicio de inventario, y la actualización de la información del video en la base de datos. Desplegar el microservicio worker en GKE.
-* **Andres Losada**: Configurar K6 para simular la carga de usuarios. Ejecutar el experimento y recopilar las métricas de rendimiento, incluyendo las métricas de las bases de datos. Analizar los resultados y documentar las conclusiones
 
 ## Diagramas
 
 ### Funcional
 
-![image](https://github.com/user-attachments/assets/578cc0f2-7a1c-498c-8d46-762dc80beed9)
+![Diagramas de Arquitectura CPP - Componenetes Experimento](https://github.com/user-attachments/assets/3a25edcd-6b07-40fe-b80c-4be844f55734)
+
 
 ### Despliegue
 
-![image](https://github.com/user-attachments/assets/9b076ca6-d5bb-40a5-ab7d-933c434d5f09)
+![Diagramas de Arquitectura CPP - Despliegue experimento](https://github.com/user-attachments/assets/22e5ddfb-45b9-4182-a2a0-8adbbb2f4764)
 
 ### Concurrencia
-![Diagrama de concurrencia](https://github.com/user-attachments/assets/4a4029cc-277b-4bb1-8a0e-b516358ef978)
 
-
-### Información
-![Diagrama de informacion](https://github.com/user-attachments/assets/14cf28ba-e470-4e7d-9aca-7d2c8f0cc822)
-
+![Diagramas de Arquitectura CPP - Patron CQRS y EDA (2)](https://github.com/user-attachments/assets/072982f6-1ebe-4c46-a1f4-ed80f1c46cac)
 
