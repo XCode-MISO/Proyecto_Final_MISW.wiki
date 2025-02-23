@@ -117,12 +117,12 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 
 | Actividad                                | Descripción                                                                                                                    | Esfuerzo Estimado (Horas Hombre) |
 |------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
-| **Configuración del Entorno**            | Despliegue del clúster de GKE, configuración de API Gateway, Pub/Sub, Cloud Functions, Cloud Storage y PostgreSQL en VPC separada. | 20                               |
-| **Desarrollo de Microservicios (Backend)** | Implementación de microservicios en Python/Flask, *Recomendaciones-Command*, *Recomendaciones-Query* y *Inventarios* aplicando CQRS. | 40                               |
-| **Integración de Servicios Externos**      | Desarrollo de la integración con la Video Intelligence API mediante Cloud Functions (Facade Pattern) y publicación de eventos en Pub/Sub. | 30                               |                           |
-| **Pruebas de Carga y Monitorización**      | Desarrollo y ejecución de scripts de carga con k6 y configuración de Google Cloud Monitoring/Logging para análisis de métricas.   | 20                               |
+| **Configuración del Entorno**            | Despliegue del clúster de GKE, configuración de API Gateway, Pub/Sub, Cloud Functions, Cloud Storage y PostgreSQL en VPC separada. | 10                               |
+| **Desarrollo de Microservicios (Backend)** | Implementación de microservicios en Python/Flask, *Recomendaciones-Command*, *Recomendaciones-Query* y *Inventarios* aplicando CQRS. | 30                               |
+| **Integración de Servicios Externos**      | Desarrollo de la integración con la Video Intelligence API mediante Cloud Functions (Facade Pattern) y publicación de eventos en Pub/Sub. | 10                               |                           |
+| **Pruebas de Carga y Monitorización**      | Desarrollo y ejecución de scripts de carga con k6 y configuración de Google Cloud Monitoring/Logging para análisis de métricas.   | 10                               |
 | **Iteración, Optimización y Documentación** | Ajustes en la configuración, análisis de resultados y documentación final del experimento.                                      | 20                               |
-| **Total Aproximado**                       |                                                                                                                                | **130 Horas Hombre**             |
+| **Total Aproximado**                       |                                                                                                                                | **80 Horas Hombre**             |
          
 
 
