@@ -10,7 +10,8 @@
 ## Diagrama de despliegue:
 
 
-![Diagramas de Arquitectura CPP - Despliegue](https://github.com/user-attachments/assets/32326fc8-2f75-4830-809c-cbdfc1f5c4b4)
+![Diagramas de Arquitectura CPP - Despliegue (2)](https://github.com/user-attachments/assets/1284ec3d-9a51-4e1a-bc0b-ec2fcd4b5bb4)
+
 
 
 ## Diagrama de dominio:
