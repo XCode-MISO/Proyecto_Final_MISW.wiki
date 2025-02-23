@@ -41,7 +41,7 @@ Validar que el flujo completo, desde que se confirma la subida del video (cuando
 
 ## Hipótesis de Diseño
 La separación de responsabilidades entre *Recomendaciones-Command* y *Recomendaciones-Query* (usando CQRS y EDA) permitirá lograr consistencia eventual y escalar el sistema para procesar entre 20 y 100 solicitudes por minuto, completando el flujo de recomendación en **menos de 1 minuto**.  
-*Nota:* El tiempo se cuenta a partir de que el video se sube a Cloud Storage y se retorna el `jobID`. La restricción de tamaño/duración (máximo 100 MB o 1 min) se aplica para evitar saturación.
+*Nota:* El tiempo se cuenta a partir de que el video se sube a Cloud Storage y se retorna el `jobID`. 
 
 ---
 
