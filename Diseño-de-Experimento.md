@@ -123,7 +123,7 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 | **Pruebas de Carga y Monitorización**      | Desarrollo y ejecución de scripts de carga con k6 y configuración de Google Cloud Monitoring/Logging para análisis de métricas.   | 20                               |
 | **Iteración, Optimización y Documentación** | Ajustes en la configuración, análisis de resultados y documentación final del experimento.                                      | 20                               |
 | **Total Aproximado**                       |                                                                                                                                | **130 Horas Hombre**             |
-         |
+         
 
 
 ---
