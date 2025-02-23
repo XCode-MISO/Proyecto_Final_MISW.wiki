@@ -53,12 +53,20 @@ La separación de responsabilidades entre el microservicio de _Recomendaciones-C
 - **Event-Driven Architecture (EDA):** Permite una comunicación asíncrona y desacoplada mediante Pub/Sub, aumentando la tolerancia a fallos.
 - **API Gateway Pattern:** Centraliza el enrutamiento, facilitando la integración.
 
+## Componentes Involucrados en el Experimento
+
+- **Microservicios:**  
+  - *Recomendaciones-Command:* Procesa el video y registra la entidad `VideoProcess`.
+  - *Recomendaciones-Query:* Actualiza el modelo de consulta (`Recomendacion`) a partir de eventos.
+  - *Inventario* que interactúan mediante REST.
+
+
 ## Conectores Involucrados en el Experimento
 - **HTTP/REST:**  
   Se utiliza para la comunicación sincrónica entre el Cliente y el API Gateway, y desde el API Gateway hacia los microservicios.
 - **GCP Pub/Sub:**  
   Facilita la comunicación asíncrona entre *Recomendaciones-Command* y *Recomendaciones-Query*
-- **Cloud Functions como Facade:**  
+- **Cloud Functions:**  
   Actúa como interfaz para integrar la Video Intelligence API y publicar eventos en Pub/Sub.
 
 
