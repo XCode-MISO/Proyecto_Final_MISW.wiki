@@ -158,8 +158,8 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 
 ---
 
-## Ejemplo de Script de k6
-El siguiente script de k6 simula el flujo completo, midiendo el tiempo desde que se recibe el `jobID` hasta la obtención de la recomendación final:
+## Script de k6
+Con el siguiente script de k6, se simula el flujo completo, midiendo el tiempo desde que se recibe el `jobID` hasta la obtención de la recomendación final:
 
 ```javascript
 import http from 'k6/http';
