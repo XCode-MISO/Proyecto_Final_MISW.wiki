@@ -55,15 +55,7 @@ La separación de responsabilidades entre *Recomendaciones-Command* y *Recomenda
 **Arquitectura de Microservicios:**  
 Cada microservicio opera de manera independiente, permitiendo actualizaciones y escalabilidad sin afectar a otros componentes.
 
-**Análisis (ASRs):**
-- **Favorece:**  
-  - *Mantenibilidad y Evolución:* Actualización independiente de microservicios (CQRS, Facade).  
-  - *Escalabilidad:* Posibilidad de escalar cada servicio según la demanda (EDA, API Gateway).  
-- **Desfavorece:**  
-  - *Latencia:* Comunicación entre servicios puede aumentar la latencia.  
-  - *Consistencia:* La replicación asíncrona introduce desafíos para mantener la consistencia inmediata.
 
----
 
 ## Tácticas de Arquitectura Asociadas al Experimento
 
