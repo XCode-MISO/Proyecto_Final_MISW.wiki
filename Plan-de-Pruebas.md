@@ -10,3 +10,9 @@
 [Documento Estrategia Pruebas Semana 3](https://github.com/user-attachments/files/18726401/estrategia-pruebas-entrega03.pdf)
 
 [Inventario Pruebas Exploratorias Semana 3](https://github.com/user-attachments/files/18726402/inventario-pruebas-exploratorias.pdf)
+
+## Semana 5
+
+[Documento Estrategia Pruebas Semana 5](https://github.com/user-attachments/files/18935100/estrategia-pruebas_05.pdf)
+
+[Inventario Pruebas Exploratorias Semana 5](https://github.com/user-attachments/files/18726402/inventario-pruebas-exploratorias.pdf)
