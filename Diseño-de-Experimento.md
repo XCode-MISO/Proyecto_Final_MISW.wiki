@@ -19,7 +19,7 @@ Validar que el flujo completo, desde que se confirma la subida del video (cuando
 - **Tiempo de Respuesta:** Flujo completo (desde que se recibe el `jobID`) en menos de 1 minuto.
 - **Capacidad de Carga:** Soporte para 20 solicitudes/min en condiciones normales y hasta 100 solicitudes/min en picos.
 - **Consistencia Eventual:** Replicación oportuna entre *Recomendaciones-Command* y *Recomendaciones-Query* (latencia baja).
-- **Duración de Video:**   Se debería obtener un valor en el cual podamos definir un limite de tamaño o duración de los videos para que podamos cumplir con los tiempos y evitar saturació del sistema
+- **Duración de Video:**   Se debería obtener un valor en el cual podamos definir un limite de tamaño o duración de los videos para que podamos cumplir con los tiempos y evitar saturación del sistema
 
 ---
 
@@ -27,7 +27,7 @@ Validar que el flujo completo, desde que se confirma la subida del video (cuando
 - **Software:** Python, Flask, k6, herramientas de monitorización (Google Cloud Monitoring/Logging).
 - **Hardware/Infraestructura:** Google Kubernetes Engine (GKE), Cloud Storage, PostgreSQL en VPC separada.
 - **Librerías/Frameworks:** Flask, librerías para integración con Google Video Intelligence API.
-- **Plataforma de despliegue:** GKE, GCP API Gateway, GCP Pub/Sub, Cloud Functions.
+- **Plataforma de despliegue:** GKE, GCP API Gateway, GCP Pub/Sub, Cloud Functions, CLoud SQL.
 
 ---
 
@@ -74,7 +74,6 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 |------------------------------|---------------------------------------------------------------------------------------------------|----------------------------|
 | **Recomendaciones-Command**  | Recibe el video, lo sube a Cloud Storage y retorna el `jobID` para iniciar el conteo crítico.       | Python/Flask    |
 | **Recomendaciones-Query**    | Se suscribe a Pub/Sub, actualiza su modelo de consulta con la información procesada y consulta Inventario. | Python/Flask               |
-| **Inventario**               | Proporciona datos en tiempo real para filtrar productos disponibles.                              | Python/Flask, PostgreSQL   |
 | **API Gateway**              | Centraliza el enrutamiento y la seguridad de las solicitudes desde el frontend.                   | GCP API Gateway            |
 | **Cloud Functions**          | Actúa como fachada para integrar la Video Intelligence API y publicar eventos en Pub/Sub.         | Cloud Functions, Python    |
 | **Cloud Storage**            | Almacena temporalmente los videos para su procesamiento asíncrono.                                | Cloud Storage              |
@@ -88,7 +87,7 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 | **HTTP/REST**             | Comunicación sincrónica entre Frontend, API Gateway y microservicios. | GCP API Gateway, Python/Flask   |
 | **GCP Pub/Sub**           | Comunicación asíncrona para la publicación y suscripción de eventos.  | GCP Pub/Sub                     |
 | **Cloud Functions**       | Actúa como interfaz (facade) entre el microservicio y la Video Intelligence API. | Cloud Functions, Python         |
-| **Conexiones de Base de Datos** | Comunicación segura entre GKE y PostgreSQL en VPC separada.             | VPC Peering, Private Service Connect |
+| **Proxy cloud Sql** | Comunicación segura entre GKE y Cloud Sql.             | Proxy |
 
 ---
 
@@ -110,7 +109,7 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 | Actividad                                | Descripción                                                                                                                    | Esfuerzo Estimado (Horas Hombre) |
 |------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
 | **Configuración del Entorno**            | Despliegue del clúster de GKE, configuración de API Gateway, Pub/Sub, Cloud Functions, Cloud Storage y PostgreSQL en VPC separada. | 10                               |
-| **Desarrollo de Microservicios (Backend)** | Implementación de microservicios en Python/Flask, *Recomendaciones-Command*, *Recomendaciones-Query* y *Inventarios* aplicando CQRS. | 30                               |
+| **Desarrollo de Microservicios (Backend)** | Implementación de microservicios en Python/Flask, *Recomendaciones-Command*, *Recomendaciones-Query*  | 30                               |
 | **Integración de Servicios Externos**      | Desarrollo de la integración con la Video Intelligence API mediante Cloud Functions (Facade Pattern) y publicación de eventos en Pub/Sub. | 10                               |                           |
 | **Pruebas de Carga y Monitorización**      | Desarrollo y ejecución de scripts de carga con k6 y configuración de Google Cloud Monitoring/Logging para análisis de métricas.   | 10                               |
 | **Iteración, Optimización y Documentación** | Ajustes en la configuración, análisis de resultados y documentación final del experimento.                                      | 20                               |
@@ -126,7 +125,7 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 2. **Procesamiento Asíncrono con Cloud Functions:**  
    - Cloud Storage dispara una Cloud Function al detectar un nuevo video. Esta función invoca la Video Intelligence API de forma asíncrona y, una vez obtenidos los metadatos, publica el evento "VideoProcesado" en Pub/Sub.
 3. **Actualización en Recomendaciones-Query:**  
-   - *Recomendaciones-Query* se suscribe al tópico de Pub/Sub y, al recibir el evento, actualiza su modelo de consulta en la entidad `Recomendacion` con los datos denormalizados. Además, consulta al microservicio de Inventario para filtrar productos no disponibles.
+   - *Recomendaciones-Query* se suscribe al tópico de Pub/Sub y, al recibir el evento, actualiza su modelo de consulta en la entidad `Recomendacion` con los datos denormalizados. 
 4. **Polling y Respuesta Final:**  
    - El cliente (o k6) realiza polling a *Recomendaciones-Query* utilizando el `jobID` hasta que la recomendación esté lista. Luego, se obtiene y se muestra la recomendación final.
 
@@ -137,21 +136,21 @@ Cada microservicio opera de manera independiente, permitiendo actualizaciones y 
 
 ### Funcional
 
-![Diagramas de Arquitectura CPP - Componenetes Experimento](https://github.com/user-attachments/assets/3a25edcd-6b07-40fe-b80c-4be844f55734)
+![Diagramas de Arquitectura CPP - Componenetes Experimento (1)](https://github.com/user-attachments/assets/14be5cce-5ace-4614-9857-2fb4fcfd7d2a)
 
 
 ### Despliegue
+![Diagramas de Arquitectura CPP - Despliegue experimento (1)](https://github.com/user-attachments/assets/fdf6627e-27ce-4a74-8a63-0800271c25db)
 
-![Diagramas de Arquitectura CPP - Despliegue experimento](https://github.com/user-attachments/assets/22e5ddfb-45b9-4182-a2a0-8adbbb2f4764)
 
 ### Información
 
+![Diagramas de Arquitectura CPP - Informacion experimento (1)](https://github.com/user-attachments/assets/7d87e925-3771-4503-a7ef-6d7827ec3615)
 
-![Diagramas de Arquitectura CPP - Informacion experimento](https://github.com/user-attachments/assets/e7239559-de9a-492e-b89c-a83f3aec1f00)
 
 ### Concurrencia
 
-![Diagramas de Arquitectura CPP - Concurrencia experimento](https://github.com/user-attachments/assets/d490947e-e70a-40c4-a175-1996d88df905)
+![Diagramas de Arquitectura CPP - Concurrencia experimento (1)](https://github.com/user-attachments/assets/ace28707-0132-4ccb-9258-66ae1013e8fe)
 
 ---
 
