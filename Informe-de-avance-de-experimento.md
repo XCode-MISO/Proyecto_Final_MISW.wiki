@@ -6,16 +6,16 @@ Durante la primera semana del experimento se ha avanzado en el desarrollo y desp
 
 - **Desarrollo de Microservicios:**
   - **Recomendations-Command:**  
-    - Se implementó la lógica para recibir un video a través del endpoint `/api/upload`, registrarlo en la base de datos (generando un `job_id`) y publicar un mensaje en Pub/Sub con dicho `job_id`.
+    - Se implementó la lógica para recibir un video, registrarlo en la base de datos (generando un `job_id`) y publicar un mensaje en Pub/Sub con dicho `job_id`.
     - Se omitió temporalmente la subida a Cloud Storage para simplificar la integración y aislar problemas de conectividad o permisos.
   - **Recomendations-Query:**  
-    - Se implementó el endpoint `/api/pubsub_update` para recibir mensajes de Pub/Sub, registrando en la base de datos la recomendación pendiente basada en el `job_id` recibido.
-    - Se creó también el endpoint `/api/recommend` para consultar el estado y resultados de la recomendación.
+    - Se implementó el endpoint para recibir mensajes de Pub/Sub, registrando en la base de datos la recomendación pendiente basada en el `job_id` recibido.
+    - Se creó también el endpoint para consultar el estado y resultados de la recomendación.
 
 - **Configuración y Despliegue en GCP:**
-  - Se configuró y desplegó un clúster de GKE con nodos económicos (tipo e2-standard-2).
+  - Se configuró y desplegó un clúster de GKE con nodos económicos .
   - Se crearon instancias de Cloud SQL y un bucket en Cloud Storage, y se configuró Pub/Sub para la comunicación asíncrona.
-  - Se verificó la conectividad y la correcta asignación de variables de entorno (como `DB_URI`, `VIDEO_BUCKET`, `GCP_PROJECT` y `PUBSUB_TOPIC`) en cada microservicio.
+  - Se verificó la conectividad en cada microservicio.
 
 - **Pruebas Iniciales:**
   - Se realizaron pruebas unitarias y de integración (usando herramientas como Postman) para validar la generación del `job_id`, la publicación de eventos en Pub/Sub y la actualización en la base de datos.
@@ -42,9 +42,7 @@ Durante la primera semana del experimento se ha avanzado en el desarrollo y desp
 
 ### Justificación de Decisiones de Diseño:
 
-- **Implementación Inicial Limitada a Dos Microservicios:**  
-  Al inicio del experimento se optó por implementar únicamente los microservicios de Recomendations (Command y Query) para concentrarse en validar los ASR críticos de disponibilidad, escalabilidad y consistencia eventual. Esto permite reducir la complejidad y enfocar recursos en la validación de la comunicación asíncrona mediante Pub/Sub.
-  
+
 - **Uso de Patrones CQRS y EDA:**  
   La separación entre Command y Query facilita la optimización de cada flujo (escritura y lectura) y permite que la replicación eventual se realice sin afectar la performance de la operación transaccional. Además, el uso de Pub/Sub ayuda a desacoplar los procesos y a mejorar la tolerancia a fallos.
 
@@ -59,11 +57,14 @@ Durante la primera semana del experimento se ha avanzado en el desarrollo y desp
   - La integración con los servicios de GCP ha permitido obtener un ambiente de prueba real, lo que refuerza la viabilidad del diseño propuesto.
 
 - **Próximos Pasos:**
-  - **Pruebas de Carga y Rendimiento:**  
-    Empezar a usar herramientas como K6 para medir la respuesta del sistema bajo alta demanda y validar la escalabilidad y latencia.
+
   - **Optimización de Configuración de Red y Permisos:**  
     Revisión y ajuste de reglas de firewall,
   - **Revisión de la Funcionalidad de Subida a Cloud Storage:**  
     Una vez estabilizados los otros aspectos, se revisará si se reincorpora la subida al bucket, optimizando la configuración de permisos y la gestión de metadata.
+  - **Pruebas de Carga y Rendimiento:**  
+    Empezar a usar herramientas como K6 para medir la respuesta del sistema bajo alta demanda y validar la escalabilidad y latencia.
+  - **Analisis de resultados:**  
+    Realizar el analisis de los resultados  y en base a ello, aprobar o refutar la hipotesis de disño.
 
 
