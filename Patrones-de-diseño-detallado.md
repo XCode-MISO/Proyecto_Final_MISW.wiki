@@ -74,7 +74,7 @@ La arquitectura basada en eventos permite que los microservicios se comuniquen d
 
 **Vista de concurrencia través de un diagrama de secuencia que explica el uso del patrón CQRS y EDA**  
 
-![Diagramas de Arquitectura CPP - Patron CQRS y EDA (2)](https://github.com/user-attachments/assets/c8556bbe-e903-49b7-b988-6731e309d2fc)
+![Diagramas de Arquitectura CPP - Patron CQRS y EDA (3)](https://github.com/user-attachments/assets/72cce713-54a8-41d0-aef2-85b057b3bbaf)
 
 
 ---
