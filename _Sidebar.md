@@ -59,7 +59,7 @@
   <summary>Experimentos de Arquitectura</summary>
 
   * [Recomendación para distribución de productos en tiendas](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Dise%C3%B1o-de-Experimento)
-* [Informe de avances] 
+* [Informe de avances](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Informe-de-avance-de-experimento)
 </details>
 
 
