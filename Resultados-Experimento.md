@@ -78,3 +78,6 @@ Ajustes de código y prueba de 30 minutos.
 ![image](https://github.com/user-attachments/assets/85fd2224-589b-4442-87a8-a1b1d054fcf5)
 
 ![image](https://github.com/user-attachments/assets/a3f5216a-5403-420d-a998-0a941009b9c7)
+
+1. Se arregló el problema creando los pods
+2. Se validó efectivamente la hipótesis para periodos largos de tiempo (30 minutos)
