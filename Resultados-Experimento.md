@@ -1,5 +1,10 @@
 # Resultados Experimento
 
+Hipótesis: La arquitectura es capaz de procesar hasta 100 generaciones de recomendaciones al procesar un video por minuto.
+Pruebas: 
+- 100 solicitudes por minuto durante 15 minutos
+- 100 solicitudes por minuto durante 30 minutos
+
 ## Avance en la Ejecución de los Experimentos
 
     Desarrollo de Microservicios:
