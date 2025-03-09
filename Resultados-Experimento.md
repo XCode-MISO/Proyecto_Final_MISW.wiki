@@ -59,7 +59,7 @@ Se hicieron experimentos de carga validando 100 solicitudes de video por minuto,
 ![image](https://github.com/user-attachments/assets/c98c284a-a107-4675-9f6a-335be6af8248)
 
 1. Se repitió el mismo error que en la prueba anterior, donde en los primeros minutos hubo muchas solicitudes fallidas. Después de invetigar, aprendimos que esto sucedió porque los deployments tuvieron que recrearse ya que el nodo se quedó sin espacio de disco. 
-2. Los servicios siguieron respondiendo bien y el tiempo, promedio, de procesamiento fue similar al de la prueba anterior.
+2. Los servicios siguieron respondiendo bien y el tiempo promedio de procesamiento fue similar al de la prueba anterior.
 3. Se hará una última prueba donde el servicio de comandos no guarde en memoria los videos, pues él los está guardando en cloud storage y esta funcionalidad no es necesaria. Esperamos que no hayan recreaciones de los deployments por problemas de disco. 
 
 ### Prueba 3
