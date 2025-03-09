@@ -71,3 +71,10 @@ Se hicieron experimentos de carga validando 100 solicitudes de video por minuto,
 
 Ajustes de código y prueba de 30 minutos. 
 
+![image](https://github.com/user-attachments/assets/83f01d99-f638-4995-a90d-de941ee480b5)
+
+![image](https://github.com/user-attachments/assets/0ecd0425-c2f5-4bb2-a4b0-9b12b91456f3)
+
+![image](https://github.com/user-attachments/assets/85fd2224-589b-4442-87a8-a1b1d054fcf5)
+
+![image](https://github.com/user-attachments/assets/a3f5216a-5403-420d-a998-0a941009b9c7)
