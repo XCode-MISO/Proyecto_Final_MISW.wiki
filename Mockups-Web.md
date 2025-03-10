@@ -1,8 +1,8 @@
 ## Mockup Web
 
-![image](https://github.com/user-attachments/assets/68b0d85d-ccc0-4459-b830-5412d5cc3863)
+![image](https://github.com/user-attachments/assets/692f3220-4983-4e7a-8259-0e4f47dd2217)
 
-[Enlace Prototipo Interactivo](https://www.figma.com/proto/2JUuuIS52LFYyn0Cen2dHq/Proyecto-Final---UX?page-id=0%3A1&node-id=56613-7534&viewport=645%2C1001%2C0.24&t=HlY9zw9RvIZzGXJP-1&scaling=min-zoom&content-scaling=fixed)
+[Enlace Prototipo Interactivo](https://www.figma.com/proto/2JUuuIS52LFYyn0Cen2dHq/Proyecto-Final---UX?page-id=56577%3A7633&node-id=56577-8737&viewport=-239%2C2650%2C0.45&t=jDy6qR90HEjrxLY3-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=56577%3A8737)
 
 ## Design System
 
