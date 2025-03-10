@@ -14,6 +14,12 @@
 ## Semana 5
 
 [Documento Estrategia Pruebas Semana 5](https://github.com/user-attachments/files/18935205/estrategia-pruebas_05.pdf)
-
-
 [Inventario Pruebas Exploratorias Semana 5](https://github.com/user-attachments/files/18726402/inventario-pruebas-exploratorias.pdf)
+
+
+## Semana 7
+
+[Documento Estrategia Pruebas Semana 7](https://github.com/user-attachments/files/19154380/estrategia-pruebas-7.pdf)
+[Inventario Pruebas Exploratorias Semana 7](https://github.com/user-attachments/files/18726402/inventario-pruebas-exploratorias.pdf)
+
+
