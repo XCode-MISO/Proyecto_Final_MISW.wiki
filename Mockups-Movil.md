@@ -1,8 +1,8 @@
 ## Mockup móvil
 
-![image](https://github.com/user-attachments/assets/ddd5f305-a97e-4ce2-b32d-07d358eba9c6)
+![image](https://github.com/user-attachments/assets/ed24efcf-4ec3-4451-b6e3-4be63e1217f7)
 
-[Enlace Prototipo Interactivo](https://www.figma.com/proto/2JUuuIS52LFYyn0Cen2dHq/Proyecto-Final---UX?page-id=78%3A594&node-id=56577-6717&viewport=850%2C1199%2C0.34&t=Wf0EkCYfRUphdOOF-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=56577%3A6717)
+[Enlace Prototipo Interactivo](https://www.figma.com/proto/2JUuuIS52LFYyn0Cen2dHq/Proyecto-Final---UX?page-id=341%3A1212&node-id=341-1900&viewport=-239%2C2650%2C0.45&t=8nLqRBxfxaZaiDZ5-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=341%3A1900)
 
 ## Design System
 
