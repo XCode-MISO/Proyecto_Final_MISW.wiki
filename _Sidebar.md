@@ -72,4 +72,11 @@
 
 </details>
 
+<details>
+  <summary>Lecciones Aprendidas</summary>
+
+[Lecciones Aprendidas.pdf](https://github.com/user-attachments/files/19272789/Lecciones.Aprendidas.pdf)
+
+</details>
+
 
