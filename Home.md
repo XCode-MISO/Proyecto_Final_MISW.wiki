@@ -45,13 +45,15 @@ Todas las tareas asignadas serán confirmadas por escrito a través de WhatsApp 
 ### Forma de Gestión: 
     * Utilización del tablero Kanban en el Jira central hasta que empiecen los Sprints de Desarrollo. ([link](https://miso-xcode-proyecto-final.atlassian.net/jira/software/projects/MISOXCODE/boards/1)) 
 
-### Usar Git Flow: 
+### Usar Github Flow: 
 
     * Master, Releases, ramas de feature y cada rama debe tener PR. 
 
     * Se debe solicitar revisión de compañeros cuando todos aprueben se puede hacer el merge a Master.  
 
     * La revision de los PR debe realizarla otro miembro del equipo.  
+
+    * Los despliegues se hacen de manera automática o con tags que se llaman desde master
 
 ### Cumplimiento de tareas:  
 
