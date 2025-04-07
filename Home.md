@@ -45,6 +45,9 @@ Todas las tareas asignadas serán confirmadas por escrito a través de WhatsApp 
 ### Forma de Gestión: 
     * Utilización del tablero Kanban en el Jira central hasta que empiecen los Sprints de Desarrollo. ([link](https://miso-xcode-proyecto-final.atlassian.net/jira/software/projects/MISOXCODE/boards/1)) 
 
+### Estrategia de versionamiento: 
+    * Se utilizará Versionamiento Semántico, por ser un estandar conocido por todos
+
 ### Usar Github Flow: 
 
     * Master, Releases, ramas de feature y cada rama debe tener PR. 
