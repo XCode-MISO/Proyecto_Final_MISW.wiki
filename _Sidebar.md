@@ -82,7 +82,8 @@
 
 <details>
 <summary>Flujo de trabajo y estrategia de versionamiento</summary>
-*[Flujo de trabajo y estrategia de versionamiento](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Flujo-de-Trabajo-y-Estrategia-de-Versionamiento)
+
+* [Flujo de trabajo y estrategia de versionamiento](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Flujo-de-Trabajo-y-Estrategia-de-Versionamiento)
 
 </details>
 
