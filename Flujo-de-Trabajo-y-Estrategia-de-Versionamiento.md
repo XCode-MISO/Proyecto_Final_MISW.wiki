@@ -54,5 +54,5 @@ Todos los componentes del monorepo (backend, aplicación web, API Gateway y app 
 ```bash
 git tag -a v1.3.2 -m "Release v1.3.2: [descripción de cambios]"
 git push origin v1.3.2
-
+```
 El pipeline de release extrae esta versión y la inyecta en el yaml del ApiGateway y los archivo de configuración de la app movil y web para que se muestren en el footer
