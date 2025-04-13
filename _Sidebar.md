@@ -78,5 +78,8 @@
 [Lecciones Aprendidas.pdf](https://github.com/user-attachments/files/19272789/Lecciones.Aprendidas.pdf)
 
 </details>
-
+<details>
+<summary>Flujo de trabajo y estrategia de versionamiento</summary>
+https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Flujo-de-Trabajo-y-Estrategia-de-Versionamiento
+</details>
 
