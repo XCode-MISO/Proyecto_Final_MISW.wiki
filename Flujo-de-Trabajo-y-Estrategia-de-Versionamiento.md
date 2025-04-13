@@ -8,9 +8,10 @@ Este documento define el flujo de trabajo, la estrategia de versionamiento y el 
 - **API Gateway:** Configurado mediante un archivo YAML en Google Cloud, que expone las APIs de los microservicios.
 - **Aplicación Móvil:** Desarrollada en Kotlin.
 
-La estrategia se basa en un **versionado global** –utilizando la convención SemVer (Major.Minor.Patch)– cuyo tag se genera y actualiza manualmente. Además, por medio de los pipelines de release se:
-- Inyecta el número de versión en archivos de configuración (por ejemplo, en `version.config` para la aplicación web y en `version.json` para la app móvil).
-- Inyecta la version y actualiza la configuración del API Gateway.
+La estrategia se basa en un **versionado global** –utilizando la convención SemVer (Major.Minor.Patch)– cuyo tag se genera y actualiza manualmente. Además, se automatiza por medio de los pipelines de release:
+- La inyección de el número de versión en archivos de configuración (por ejemplo, en `version.config` para la aplicación web y en `version.json` para la app móvil).
+- Inyeccción de la versión y actualización de la configuración del API Gateway.
+- Despliegue de los componentes
 
 
 ---
