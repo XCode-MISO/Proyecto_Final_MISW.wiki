@@ -87,3 +87,10 @@
 
 </details>
 
+
+<details>
+<summary>Pruebas Finalizadas</summary>
+
+* [Pruebas Disponibilidad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-Disponibilidad)
+
+</details>
