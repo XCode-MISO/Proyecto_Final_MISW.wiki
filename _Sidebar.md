@@ -92,5 +92,7 @@
 <summary>Pruebas ASR</summary>
 
 * [Pruebas Disponibilidad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-Disponibilidad)
+* [Pruebas Confidencialidad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-Confidencialidad)
+
 
 </details>
