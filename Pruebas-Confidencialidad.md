@@ -5,25 +5,27 @@ El presente informe detalla los resultados de las pruebas automatizadas de contr
 ## Metodología de Evaluación
 Se han realizado múltiples pruebas para verificar que cada rol de usuario:
 
-Solo puede acceder a las secciones autorizadas según su perfil
+Solo puede acceder a las secciones autorizadas según su perfil. 
 Es redirigido adecuadamente al intentar acceder a recursos no autorizados
 Recibe mensajes de error apropiados cuando corresponde
 Las pruebas se ejecutaron para los siguientes roles:
 
-Director de Ventas
-Director de Compras
-Director de Logística
-Administrador
+* directorventas
+* directorcompras
+* directorlogistica
+* admin
 
 ## Resultados Clave
-Control de Acceso General
+
+### Control de Acceso General
 El sistema muestra un alto nivel de efectividad en el control de acceso por roles. Los intentos de acceso no autorizado son detectados y bloqueados de manera consistente, presentando el mensaje "Acceso Denegado" cuando corresponde.
 
 ## Análisis por Rol
+
 ### Director de Ventas:
 
 Se restringe correctamente el acceso a secciones de compras y logística
-Las redirecciones a la página de acceso denegado funcionan según lo esperado
+Las redirecciones a la página de acceso denegado funcionan según lo esperado. 
 No se detectaron brechas de seguridad en las pruebas realizadas
 
 ### Director de Compras:
@@ -33,8 +35,7 @@ El mecanismo de control funcionó en todas las pruebas realizadas
 Los mensajes de error son claros y descriptivos
 Director de Logística:
 
-Se impide correctamente el acceso a áreas de ventas y compras
-El comportamiento del sistema es coherente con la matriz de permisos definida
+Se impide correctamente el acceso a áreas de ventas y compras, el comportamiento del sistema es coherente con la matriz de permisos definida.
 No se observaron inconsistencias en el control de acceso
 
 ## Conclusión
