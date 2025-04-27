@@ -47,7 +47,7 @@ Se utiliza el formato **Major.Minor.Patch**, en el cual:
 - **Minor:** Se incrementa al agregar nuevas funcionalidades manteniendo compatibilidad.
 - **Patch:** Se incrementa para correcciones y mejoras menores.
 
-### 3.2 Versión Global Única
+### 3.2 Versión Global Por Servicio
 
 Todos los componentes del monorepo (backend, aplicación web, API Gateway y app móvil) comparten un único número de versión, que se genera y actualiza de forma manual. Por ejemplo, tras evaluar los cambios en master, el equipo genera el tag manualmente, por ejemplo:
 
@@ -55,4 +55,4 @@ Todos los componentes del monorepo (backend, aplicación web, API Gateway y app 
 git tag -a v1.3.2 -m "Release v1.3.2: [descripción de cambios]"
 git push origin v1.3.2
 ```
-El pipeline de release extrae esta versión y la inyecta en el yaml del ApiGateway y los archivo de configuración de la app movil y web para que se muestren en el footer
+El pipeline de release extrae esta versión y la inyecta en el yaml del servicio y lo muestra en cada uno de los servicios.
