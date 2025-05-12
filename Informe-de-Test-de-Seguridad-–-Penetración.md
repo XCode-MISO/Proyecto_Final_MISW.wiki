@@ -1,4 +1,4 @@
-# 📑 Informe de Seguridad – Penetración con ZAP sobre el API Gateway
+# Informe de Seguridad – Penetración con ZAP sobre el API Gateway
 
 **Fecha del primer escaneo:** 2025-05-11 &nbsp;|&nbsp; **Objetivo:** `https://microservicios-gateway-1qkjvfz9.uc.gateway.dev/api`  
 **Herramienta:** OWASP ZAP `2.16.1` (docker) • Modo API Scan • Auth header vía replacer  
