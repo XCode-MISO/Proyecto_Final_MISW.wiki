@@ -1,10 +1,10 @@
 # Informe de Integración E2E: Consistencia Eventual entre ms_compras, ms_inventarios y pedidos
 
 
-> **Objetivo:** Verificar la consistencia eventual del stock entre los tres microservicios:  
-> 1. **ms_compras** (creación de productos)  
-> 2. **ms_inventarios** (exposición de stock)  
-> 3. **ms_pedidos** (creación de pedidos y propagación de cambios)
+**Objetivo:** Verificar la consistencia eventual del stock entre los tres microservicios:  
+1. **ms_compras** (creación de productos)  
+2. **ms_inventarios** (exposición de stock)  
+3. **ms_pedidos** (creación de pedidos y propagación de cambios)
 
 ---
 
@@ -14,7 +14,7 @@
 | --------------- | ---------------------------------------------------- |
 | **ms_compras**  | `POST /api/productos` → crea producto y publica evento |
 | **ms_inventarios** | `GET  /api/inventarios/{producto_id}` → devuelve stock |
-| **ms_pedidos**  | `POST /create_pedido` → crea pedido y publica evento  |
+| **pedidos**  | `POST /create_pedido` → crea pedido y publica evento  |
 
 ---
 
@@ -89,4 +89,4 @@
 
 ## 📂 Recursos
 
-- [Script de prueba E2E (test_e2e.py)](services/tests/integration/test_e2e.py)  
+- [Script de prueba E2E (test_e2e.py)](https://github.com/XCode-MISO/Proyecto_Final_MISW/blob/main/services/tests/integration/test_e2e.py)
