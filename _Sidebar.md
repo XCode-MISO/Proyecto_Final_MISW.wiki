@@ -94,5 +94,6 @@
 * [Pruebas Disponibilidad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-Disponibilidad)
 * [Pruebas Confidencialidad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-Confidencialidad)
 * [Pruebas Confidencialidad - App Movil](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-de-Confidencialidad-%E2%80%90-App-Movil)
+* [Pruebas Integración](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-de-Integracion)
 
 </details>
