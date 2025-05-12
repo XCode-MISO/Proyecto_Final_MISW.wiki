@@ -8,7 +8,7 @@
 
 ---
 
-## 📋 Microservicios Involucrados
+## Microservicios Involucrados
 
 | Servicio        | Endpoint clave                                      |
 | --------------- | ---------------------------------------------------- |
@@ -18,7 +18,7 @@
 
 ---
 
-## 🔄 Flujo de Prueba
+## Flujo de Prueba
 
 1. **Crear producto**  
    - Se invoca a `ms_compras` con un _payload_ aleatorio:  
@@ -81,9 +81,6 @@
 
 - **Consistencia eventual**: El stock creado y el decremento tras el pedido se reflejan correctamente en `ms_inventarios` tras un breve retardo (≤ 15 s).  
 - **Colas de eventos**: La integración con Pub/Sub entre los 3 microservicios está funcionando según lo esperado.  
-- **Próximos pasos**:
-  - Ampliar cobertura a flujos de carga masiva y errores de red.  
-  - Automatizar ejecución periódica en CI (GitHub Actions) para detectar regresiones.  
 
 ---
 
