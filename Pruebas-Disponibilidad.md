@@ -31,7 +31,18 @@ La prueba funciona de esta manera:
 
 ![image](https://github.com/user-attachments/assets/b824bf87-bdf5-4066-a650-d5e04876842e)
 
+### Prueba 4
+
+Se incrementaron los recursos y se cambió a otro tipo de base de datos en la nube. La prueba se hace por dos minutos con 20 requests/s => 120 requests/minuto.
+
+El aumento de los recursos y la configuración de networking dentro del mismo google cloud permitió soportar la cantidad necesaria de usuarios sin presentar errores de disponibilidad.
+
+![image](https://github.com/user-attachments/assets/cf78e663-dc8a-43a3-b2f2-9d039596df65)
+
+[html-report.zip](https://github.com/user-attachments/files/20219079/html-report.zip)
+
+
 ## Conclusiones
 
-1. Hay un 96% de disponibilidad para los 7 llamados por segundo al tumbar pods cada 30 segundos
-2. Hay un cuello de botella gigantesco entre los pods y la base de datos de lectura
+1. Hay una disponibilidad del 100% al aumentar los recursos de la base de datos y tener una configuración estable 
+2. El cuello de botella se solucionó al aumentar la capacidad de la base de datos.
