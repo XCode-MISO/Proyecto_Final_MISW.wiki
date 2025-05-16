@@ -97,5 +97,6 @@
 * [Pruebas Confidencialidad - App Movil](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-de-Confidencialidad-%E2%80%90-App-Movil)
 * [Pruebas Integración](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-de-Integracion)
 * [Pruebas de Seguridad](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Informe-de-Test-de-Seguridad-%E2%80%93-Penetraci%C3%B3n)
+* [Pruebas Latencia](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-Latencia)
 
 </details>
