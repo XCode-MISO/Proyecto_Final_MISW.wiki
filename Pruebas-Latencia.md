@@ -1,6 +1,6 @@
 # Pruebas Latencia
 
-La generación de rutas se hace con los scripts encontrados en la [ruta]()
+La generación de rutas se hace con los scripts encontrados en la [ruta](https://github.com/XCode-MISO/Proyecto_Final_MISW/tree/master/pruebas-latencia)
 
 ## Escenarios
 
