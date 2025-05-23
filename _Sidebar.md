@@ -100,3 +100,15 @@
 * [Pruebas Latencia](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Pruebas-Latencia)
 
 </details>
+
+
+
+<details>
+<summary>Manual de Usuario</summary>
+
+* [Manual de Usuario Web](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Manual-de-Usuario-Web)
+* [Manual de Usuario Movil](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Manual-de-Usuario-Movil)
+
+</details>
+
+
