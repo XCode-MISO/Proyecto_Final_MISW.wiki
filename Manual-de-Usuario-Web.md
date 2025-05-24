@@ -45,6 +45,10 @@ f) Registro de Fabricantes
 
 <img width="898" alt="Screenshot 2025-05-22 at 10 58 46 PM" src="https://github.com/user-attachments/assets/4a2796a0-4a4d-4b74-85ef-176c06d7480b" />
 
+* Archivo de carga masiva
+
+[Fabricantes_Masivo.csv](https://github.com/user-attachments/files/20421035/Fabricantes_Masivo.csv)
+
 g) Carga de productos
 
 - Registro individual o masivo
@@ -56,6 +60,12 @@ g) Carga de productos
 <img width="956" alt="Screenshot 2025-05-22 at 10 59 48 PM" src="https://github.com/user-attachments/assets/86a0e1ae-8a33-41bc-94ad-90976402de37" />
 
 <img width="856" alt="Screenshot 2025-05-22 at 11 00 03 PM" src="https://github.com/user-attachments/assets/45f73d5c-ed1f-4b71-9937-7702d28c397b" />
+
+* Archivo de carga masiva
+
+[Productos_Masivo.csv](https://github.com/user-attachments/files/20421037/Productos_Masivo.csv)
+
+
 
 h) Gestión de rutas
 
