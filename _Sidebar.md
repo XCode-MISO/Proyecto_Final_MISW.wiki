@@ -111,4 +111,10 @@
 
 </details>
 
+<details>
+<summary>Documentación técnica del producto</summary>
 
+
+* [Documentación técnica del producto](https://github.com/XCode-MISO/Proyecto_Final_MISW/wiki/Documentaci%C3%B3n-t%C3%A9cnica-del-producto)
+
+</details>
